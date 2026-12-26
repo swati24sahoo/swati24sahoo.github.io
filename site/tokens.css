@@ -1,0 +1,37 @@
+/* Locked design values. Change these only together with DESIGN.md. */
+:root{
+--font-head:"Inter Tight",Inter,system-ui,sans-serif;
+--font-body:Inter,system-ui,sans-serif;
+--green:#00463c;
+--mid:#0d6354;
+--roof:#00382f;
+--deep:#00281f;
+--lime:#e6f5c8;
+--leaf:#c3e08e;
+--coral:#ff6f59;
+--mist:#cfe0da;
+--white:#ffffff;
+--size-h1:clamp(36px,4.4vw,60px);
+--size-h2:clamp(32px,4vw,48px);
+--size-h3:clamp(24px,2.3vw,30px);
+--size-title:20px;
+--size-lead:18px;
+--size-body:17px;
+--size-label:16px;
+--width:1240px;
+--gutter:max(5vw,20px);
+--section:clamp(56px,7vw,96px);
+--card-pad:clamp(22px,2.6vw,36px);
+--gap:20px;
+--radius:24px;
+--radius-small:14px;
+--radius-pill:999px;
+--target:48px;
+--glass-light:rgba(255,255,255,.46);
+--glass-dark:rgba(0,40,31,.74);
+--glass-tint:rgba(255,255,255,.12);
+--glass-edge:rgba(255,255,255,.62);
+--glass-edge-dark:rgba(255,255,255,.24);
+--glass-blur:blur(20px) saturate(1.5);
+--glass-shadow:0 18px 44px rgba(0,40,31,.16);
+}
