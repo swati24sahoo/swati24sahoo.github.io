@@ -115,7 +115,7 @@ The pages under `/work` use the same colours, fonts and glass cards as the home 
 - Keep the order: opening, how I work, results, case studies, services, current work, career, skills, contact.
 - The opening has one headline, one short summary, one button and three pieces of key work. Nothing else goes there.
 - Book a meeting (calendar icon, filled) opens Calendly in a new tab and is the only way to book. The contact section shows the next ten weekdays as a calendar, and each day opens Calendly on that date.
-- Each service says who it is for, what you get, how it runs and the proof. Show no prices unless Swati sets them. A payment link goes in that service's `data-pay`, which adds a "Book and pay" button.
+- Each service says who it is for, what you get and how it runs, in words that fit any industry. Employer names and results stay in the other sections. Show no prices unless Swati sets them. A payment link goes in that service's `data-pay`, which adds a "Book and pay" button.
 - Lead with the work, then the job title. The site has no education section.
 - One idea per card. No second accent colour, no extra fonts.
 - Motion follows the rules in Cards and motion.
