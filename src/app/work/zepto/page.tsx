@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Section } from "@/components/shell";
-import { DataTable, Lead, ResourceLink, SiblingCards } from "@/components/ui";
-import { CaseRecord, DispatchLanes, KpiStrip } from "@/components/zepto";
+import { PrevNext, Section } from "@/components/shell";
+import { DataTable, Lead, ResourceLink, SourceTag, TagKey } from "@/components/ui";
+import { CaseRecord, DispatchLanes, KpiStrip, TldrStrip } from "@/components/zepto";
 import { zepto as page } from "@/content/zepto";
 
 const { title, description, canonical } = page.seo;
@@ -24,9 +24,11 @@ export default function ZeptoPage() {
       <section className="band hero">
         <div className="in">
           <div className="glass dark grid gap-5">
-            <nav aria-label="Breadcrumb" className="text-label"><a className="inline-flex min-h-11 items-center underline" href="/work/">Case studies</a> / Zepto</nav>
+            <nav aria-label="Breadcrumb" className="text-label"><a className="inline-flex min-h-11 items-center underline" href="/work/">Work</a> / Zepto</nav>
+            <ul className="flex flex-wrap gap-2">{page.badges.map(b => <li key={b} className="rounded-full bg-lime px-3.5 py-0.5 text-label font-semibold text-deep">{b}</li>)}</ul>
             <h1 className="max-w-[20ch] text-h1">{page.title}</h1>
-            <p className="max-w-[64ch] text-lead text-lime">{page.summary}</p>
+            <TldrStrip items={page.tldr} />
+            <TagKey items={page.tagKey} />
             <p className="text-label">{page.disclaimer}</p>
             {(page.links.repoUrl || page.links.notesUrl) && <p className="flex flex-wrap gap-2"><ResourceLink name="Repository" url={page.links.repoUrl} /><ResourceLink name="Notes" url={page.links.notesUrl} /></p>}
           </div>
@@ -40,8 +42,8 @@ export default function ZeptoPage() {
         </ol>
       </Section>
 
-      <Section id="dispatch" title="The nearest store can lose" tone="mist">
-        <Lead source="illustrative-model">The store and the rider are chosen together. Packing takes 5 minutes at both stores here, so the rider decides it.</Lead>
+      <Section id="dispatch" title="The nearest store can lose" tone="mist" source="model-estimate">
+        <Lead>The store and the rider are chosen together. Packing takes 5 minutes at both stores here, so the rider decides it.</Lead>
         <DispatchLanes options={page.dispatch} />
         <details>
           <summary>How each store and rider pair is scored</summary>
@@ -49,49 +51,35 @@ export default function ZeptoPage() {
         </details>
       </Section>
 
-      <Section id="leaks" title="Where trust leaks" tone="lime">
-        <Lead source={page.leaks.source}>A scenario of 3.0 crore orders a month at ₹500 each. These are my workings, not company data.</Lead>
+      <Section id="leaks" title="Where trust leaks" tone="lime" source={page.leaks.source}>
+        <Lead>A scenario of 3.0 crore orders a month at ₹500 each.</Lead>
         <DataTable table={page.leaks} label="Where trust leaks" />
+        <details><summary>Show the workings</summary><DataTable table={page.leakWorkings} label="Workings behind each leak" /></details>
       </Section>
 
-      <Section id="policies" title="What I would test, and what would stop me" tone="mist">
-        <Lead source={page.policies.source}>Targets and limits, not results.</Lead>
-        <DataTable table={page.policies} label="Policies, targets and guardrails" />
-        <div>
-          <h3 className="mb-3 text-title">Six case records</h3>
-          {page.cases.map(c => <CaseRecord key={c.id} study={c} titles={caseTitles} />)}
-        </div>
+      <Section id="policies" title="What I would test, and what would stop me" tone="mist" source={page.policies.source}>
+        <DataTable table={page.policies} label="Main policies, targets and guardrails" />
+        <details><summary>Three more policies: refunds, rider safety and ads</summary><DataTable table={page.morePolicies} label="More policies, targets and guardrails" /></details>
       </Section>
 
-      <Section id="trace" title="One order, when things go wrong" tone="lime">
-        <Lead source="illustrative-model">An invented order that meets a missing item and a flooded road.</Lead>
-        <ol className="grid gap-5 min-[700px]:grid-cols-2 min-[1000px]:grid-cols-4">
-          {page.traceHighlights.map(s => (
-            <li key={s.at} className="rounded-[14px] bg-inner p-5">
-              <p className="font-display text-h3 font-bold">{s.at}</p>
-              <h3 className="mb-2 text-title">{s.title}</h3>
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ol>
-        <details><summary>All ten steps</summary><DataTable table={fullTrace} label="All ten steps of the order" /></details>
-      </Section>
-
-      <Section id="roadmap" title="Roadmap with gates" tone="mist">
-        <Lead source={page.roadmap.source}>The five-year plan ends in 2032. The ten-year view continues it and does not assume it succeeds.</Lead>
-        <DataTable table={page.roadmap} label="Roadmap with gates" />
+      <Section id="roadmap" title="Five-year roadmap with gates" tone="mist" source={page.roadmap.source}>
+        <DataTable table={page.roadmap} label="Five-year roadmap with gates" />
+        <details><summary>Ten-year view, to 2037</summary><p className="text-label">It continues the five-year plan and does not assume it succeeds.</p><DataTable table={page.tenYear} label="Ten-year roadmap with gates" /></details>
       </Section>
 
       <Section id="failures" title="How this could fail" tone="lime">
-        <DataTable table={page.failures} label="Failure modes" />
+        <DataTable table={page.failures} label="Main failure modes" />
+        <details><summary>More failure modes</summary><DataTable table={page.moreFailures} label="More failure modes" /></details>
         <div><h3 className="mb-2 text-title">What I do not know</h3><Lead>{page.unknowns}</Lead></div>
       </Section>
 
-      {page.siblings.length > 0 && (
-        <Section id="more" title="More case studies" tone="mist">
-          <SiblingCards items={page.siblings} />
-        </Section>
-      )}
+      <Section id="appendix" title="Appendix" tone="mist">
+        <div>
+          <details><summary>One order, when things go wrong: all ten steps</summary><p className="text-label">An invented order that meets a missing item and a flooded road. <SourceTag source="model-estimate" /></p><DataTable table={fullTrace} label="All ten steps of the order" /></details>
+          {page.cases.map(c => <CaseRecord key={c.id} study={c} titles={caseTitles} />)}</div>
+      </Section>
+
+      <PrevNext previous={page.previous} next={page.next} />
     </>
   );
 }

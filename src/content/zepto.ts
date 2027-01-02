@@ -1,12 +1,12 @@
 import type { CaseStudy, DossierFigure, ModelFigure, Hypothesis, Guardrail, SiblingLink, TraceStep, ZeptoPage, Unit, Value } from "./schema";
 
 const fy = (label: string, value: Value, unit: Unit, period: DossierFigure["period"] = "FY26", derivation?: string): DossierFigure =>
-  ({ source: "dossier-summary", label, value, unit, period, ...(derivation ? { derivation } : {}) });
+  ({ source: "reported", label, value, unit, period, ...(derivation ? { derivation } : {}) });
 const model = (label: string, value: Value, unit: Unit, basis = "scenario assumption"): ModelFigure =>
-  ({ source: "illustrative-model", label, value, unit, basis });
+  ({ source: "model-estimate", label, value, unit, basis });
 const target = (label: string, direction: "up" | "down", value: Value, unit: Unit, baseline: string | null, kind: Hypothesis["kind"] = "change"): Hypothesis =>
-  ({ source: "ab-hypothesis", label, direction, value, unit, baseline, kind });
-const guard = (metric: string, limit: string, onBreach: string): Guardrail => ({ source: "ab-hypothesis", metric, limit, onBreach });
+  ({ source: "hypothesis", label, direction, value, unit, baseline, kind });
+const guard = (metric: string, limit: string, onBreach: string): Guardrail => ({ source: "hypothesis", metric, limit, onBreach });
 
 const cases: readonly CaseStudy[] = [
   {
@@ -106,7 +106,7 @@ const cases: readonly CaseStudy[] = [
       fy("Dark stores", 1139, "count", "Q4 FY26"),
     ],
     fix: ["Ads with a relevance cap", "Selective Café, beauty and electronics expansion", "One Pass with replenishment"],
-    targets: [target("Retail media ÷ operating revenue", "up", [10, 14], "%", "7.2% (FY26 dossier)", "level")],
+    targets: [target("Retail media ÷ operating revenue", "up", [10, 14], "%", "7.2% (FY26 reported)", "level")],
     guardrails: [
       guard("Contribution in mature metros", "Positive before expansion", "Hold new categories"),
       guard("New vertical", "No more than two missed seasonal cycles", "Scale down or close"),
@@ -122,7 +122,7 @@ const cases: readonly CaseStudy[] = [
     problem: "Early automation can strand capital.",
     baseline: [
       fy("Operating cash used", 3462.44, "INR crore"),
-      fy("Cash and investments", 4770.36, "INR crore"),
+      fy("Cash, bank balances and current investments, 31 March 2026", 4770.36, "INR crore"),
       fy("Cash ÷ operating cash used", 1.4, "x", "FY26", "4,770.36 ÷ 3,462.44"),
     ],
     fix: ["Years 1–3: discipline and hub ergonomics", "Years 4–7: merchant fulfilment and business APIs", "Years 8–10: resilient local utility"],
@@ -158,7 +158,18 @@ export const zepto: ZeptoPage = {
   },
   disclaimer: "Independent analysis. Not affiliated with or endorsed by Zepto. Modelled figures are not company data.",
   title: "Zepto has the growth. Each order still has to earn trust and margin.",
-  summary: "Zepto doubled revenue in FY26, and its loss still grew. I looked at where margin and customer trust leak between checkout and the door, and what I would change first.",
+  badges: ["Quick commerce", "Product strategy"],
+  tldr: [
+    { term: "Problem", text: "Revenue doubled in FY26, and the loss still grew. Margin and trust leak between checkout and the door." },
+    { term: "Primary bet", text: "Freeze an honest fee and ETA at checkout, and choose the store and rider together to keep it." },
+    { term: "Headline outcome", text: "On-time, in-full orders up 5–9 points. A target to test, not a result.", source: "hypothesis" },
+    { term: "Status", text: "Concept study, not shipped. Published January 2027, using FY26 figures." },
+  ],
+  tagKey: [
+    { source: "reported", meaning: "FY26 company figures" },
+    { source: "model-estimate", meaning: "my arithmetic" },
+    { source: "hypothesis", meaning: "a target to test" },
+  ],
   kpis: [
     { label: "Operating revenue", display: "₹22,624", unit: "crore", note: "Up 103.6% on FY25", figure: fy("Operating revenue", 22623.58, "INR crore") },
     { label: "Net loss", display: "₹5,905", unit: "crore", note: "26.1% of revenue, from 42.3%", figure: fy("Net loss", 5905.19, "INR crore") },
@@ -181,41 +192,57 @@ export const zepto: ZeptoPage = {
     { term: "Fallbacks", text: "higher rider pay, wider search area, backup riders, or an openly revised ETA." },
   ],
   leaks: {
-    source: "illustrative-model",
-    columns: ["Leak", "Modelled size", "How it is worked out"],
+    source: "model-estimate",
+    columns: ["Leak", "Size"],
     rows: [
-      ["Refunds", "₹16.8 crore a month, 1.12% of GMV", "12 lakh claims × ₹140"],
-      ["Missing items", "9.6 lakh orders a month", "3.2% short-pick rate"],
-      ["Late orders", "18% of orders", "More than 8 minutes past the promise"],
-      ["Rain and peak checkouts", "9–12% leave at payment", "Scenario assumption"],
+      ["Refunds", "₹16.8 crore a month, 1.12% of GMV"],
+      ["Missing items", "9.6 lakh orders a month"],
+      ["Late orders", "18% of orders, more than 8 minutes past the promise"],
+      ["Rain and peak checkouts", "9–12% leave at payment"],
+    ],
+  },
+  leakWorkings: {
+    source: "model-estimate",
+    columns: ["Leak", "How it is worked out"],
+    rows: [
+      ["Refunds", "3.0 crore orders × 4.0% claims × ₹140 = ₹16.8 crore. Divided by ₹1,500 crore GMV = 1.12%"],
+      ["Missing items", "3.0 crore orders × 3.2% short-pick rate"],
+      ["Late orders", "Scenario assumption"],
+      ["Rain and peak checkouts", "Scenario assumption"],
     ],
   },
   policies: {
-    source: "ab-hypothesis",
+    source: "hypothesis",
+    columns: ["Policy", "Target", "Guardrail", "If it breaks"],
+    rows: [
+      ["Full fee on the cart", "Checkout conversion up 1.5–3.0 pp", "Contribution per order not below control", "Stop the test"],
+      ["ETA that reflects rain and load", "On time and in full up 5–9 pp", "Median quoted ETA shown beside it", "Reject gains that come from longer quotes"],
+      ["Hide an item after two straight short-picks", "Short-picks below 1.8%", "Hidden listings at or below 3% of sales", "Count stock before hiding more"],
+    ],
+  },
+  morePolicies: {
+    source: "hypothesis",
     columns: ["Policy", "Target", "Guardrail", "If it breaks"],
     rows: [
       ["Refund to the original payment method by default", "Repeat rate up 4–7 pp", "Refunds plus bonuses at or below 1.2% of GMV", "Cut the bonus, keep the default"],
-      ["Full fee on the cart", "Checkout conversion up 1.5–3.0 pp", "Contribution per order not below control", "Stop the test"],
-      ["Hide an item after two straight short-picks", "Short-picks below 1.8%", "Hidden listings at or below 3% of sales", "Count stock before hiding more"],
-      ["ETA that reflects rain and load", "On time and in full up 5–9 pp", "Median quoted ETA shown beside it", "Reject gains that come from longer quotes"],
       ["Stacking caps and verified gate pins", "Peak rejections down 20–30%", "No speed prompts, and incidents no worse than control", "Stop the test"],
       ["Ads with a relevance cap", "10–14% of revenue by 2032", "No ads for hidden items", "Reduce ad load"],
     ],
   },
-  traceHighlights: [
-    { at: "00:00", title: "Promise frozen", text: "₹500 basket, full fee shown, 14-minute ETA." },
-    { at: "03:40", title: "Refund without a claim", text: "₹140 goes back to the original payment method." },
-    { at: "07:30", title: "ETA revised openly", text: "Flooding moves it from 12 to 19 minutes. The rider sees no countdown." },
-    { at: "19:00", title: "Delivered 5 minutes late", text: "Recorded as late and not in full, against the frozen promise." },
-  ],
   roadmap: {
-    source: "ab-hypothesis",
+    source: "hypothesis",
     columns: ["Horizon", "Focus", "Gate to continue"],
     rows: [
       ["Gate 0, before expansion", "Funding or cash break-even", "Enough cash to finish the next phase"],
       ["2027–2029", "Stock accuracy, honest ETAs, hub ergonomics", "Positive contribution in mature metros"],
-      ["2030–2032", "Five-year plan: ads at 10–14% of revenue, selective Café, beauty and electronics, one Pass", "No vertical misses two seasonal cycles"],
-      ["2030–2033", "Ten-year view: fulfilment for local merchants, business APIs", "New stores return more than their cost of capital"],
+      ["2030–2032", "Ads at 10–14% of revenue, selective Café, beauty and electronics, one Pass", "No vertical misses two seasonal cycles"],
+    ],
+  },
+  tenYear: {
+    source: "hypothesis",
+    columns: ["Horizon", "Focus", "Gate to continue"],
+    rows: [
+      ["2030–2033", "Fulfilment for local merchants, business APIs", "New stores return more than their cost of capital"],
       ["2034–2037", "Resilient local utility", "Sustained positive free cash flow"],
     ],
   },
@@ -223,14 +250,21 @@ export const zepto: ZeptoPage = {
     columns: ["Failure", "Early signal", "Response"],
     rows: [
       ["Refund default attracts abuse", "Claims rise in a small group of accounts", "Move that group to evidence checks"],
-      ["Hidden listings shrink the store", "Lost sales rise faster than short-picks fall", "Count stock sooner"],
       ["ETA bands hide slow service", "On-time rate and quoted minutes rise together", "Reject the gain"],
-      ["Café slows grocery orders", "Hatch wait nears 90 seconds", "Limit Café orders at that store"],
-      ["Ads crowd out relevance", "Search conversion falls", "Reduce ad load"],
       ["Cash runs short mid-plan", "Gate 0 not met", "Pause new stores and automation"],
     ],
   },
+  moreFailures: {
+    columns: ["Failure", "Early signal", "Response"],
+    rows: [
+      ["Hidden listings shrink the store", "Lost sales rise faster than short-picks fall", "Count stock sooner"],
+      ["Café slows grocery orders", "Hatch wait nears 90 seconds", "Limit Café orders at that store"],
+      ["Ads crowd out relevance", "Search conversion falls", "Reduce ad load"],
+    ],
+  },
   unknowns: "I have no internal data. Contribution per order, refund abuse, rider incidents and repeat-rate baselines would be my first requests.",
-  cases, trace, siblings,
+  cases, trace,
+  previous: { name: "All case studies", href: "/work/" },
+  next: { name: "Results in payments and banking", href: "/#work" },
   links: { repoUrl: null, notesUrl: null },
 };

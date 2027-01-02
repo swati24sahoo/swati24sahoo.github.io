@@ -87,7 +87,7 @@ The pages under `/work` use the same colours, fonts and glass cards as the home 
 | `--glass-inner` | `rgba(255,255,255,.5)` | Small cards inside a glass card |
 | `--glass-figure` | `rgba(255,255,255,.82)` | Key-figure cards on dark green |
 
-- Every figure carries a source tag in words: Dossier Summary (solid border), Illustrative Model (dashed) or A/B Hypothesis (dotted).
+- Every figure carries a source tag in words: Reported (solid border), Model / Estimate (dashed) or Hypothesis (dotted).
 - Never put two kinds of figure in the same table row.
 - Tables become label-and-value rows on phones. Nothing scrolls sideways.
 - Only finished case studies appear on the site.

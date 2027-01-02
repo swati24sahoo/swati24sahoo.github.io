@@ -42,11 +42,12 @@
   .band { padding-block: var(--section); position: relative; overflow: hidden; }
   .band::before, .band::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
   .band::before { width: 420px; height: 420px; background: var(--leaf); right: -90px; top: -60px; }
-  .band::after { width: 300px; height: 300px; background: var(--coral); left: -60px; bottom: -70px; }
   .band > .in { z-index: 1; }
+  .glass.tint { background: var(--glass-tint); color: var(--white); border-color: var(--glass-edge-dark); }
+  a.glass:hover { background: var(--green); }
   .hero { background: var(--mid); padding-top: 110px; }
   .hero::before { background: var(--coral); right: 10%; top: 60px; }
-  .hero::after { background: var(--leaf); left: 40%; }
+  .hero::after { width: 300px; height: 300px; background: var(--leaf); left: 40%; bottom: -70px; }
   .menu { position: fixed; inset: 12px 0 auto; z-index: 20; pointer-events: none; }
   .menu .glass { pointer-events: auto; display: flex; justify-content: space-between; align-items: center; min-height: 60px; padding: 4px 22px; border-radius: var(--radius-pill); }
   .menu a { display: inline-flex; align-items: center; justify-content: center; min-height: var(--target); min-width: var(--target); font-size: var(--size-label); }
@@ -57,10 +58,10 @@
   .cover { position: relative; }
   .cover .button::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
   .tag { display: inline-block; padding: 0 9px; border: 1.5px solid; border-radius: 4px; font: 600 var(--size-tag)/1.6 var(--font-body); letter-spacing: 0; white-space: nowrap; vertical-align: middle; }
-  .tag-illustrative-model { border-style: dashed; }
-  .tag-ab-hypothesis { border-style: dotted; }
+  .tag-model-estimate { border-style: dashed; }
+  .tag-hypothesis { border-style: dotted; }
   .track { position: relative; height: 34px; }
-  .track span { position: absolute; inset-block: 0; display: flex; align-items: center; padding-left: 7px; border-radius: 4px; font: 600 var(--size-tag)/1 var(--font-body); overflow: hidden; white-space: nowrap; }
+  .track span { position: absolute; inset-block: 0; display: flex; align-items: center; padding-left: 5px; border-radius: 4px; font: 600 var(--size-tag)/1 var(--font-body); overflow: hidden; white-space: nowrap; }
   .data { width: 100%; border-collapse: collapse; font-size: var(--size-label); }
   .data th, .data td { text-align: left; vertical-align: top; padding: 14px 20px 14px 0; }
   .data tr { border-top: 1px solid var(--hairline); }

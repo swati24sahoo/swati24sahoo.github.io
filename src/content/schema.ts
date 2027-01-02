@@ -3,20 +3,20 @@ export type Unit = "%" | "pp" | "INR" | "INR crore" | "lakh" | "crore" | "s" | "
 export type Value = number | readonly [low: number, high: number];
 
 export interface DossierFigure {
-  source: "dossier-summary";
+  source: "reported";
   label: string; value: Value; unit: Unit;
   period: "FY25" | "FY26" | "Q4 FY26";
   /** Set when the figure is a ratio of two dossier figures. */
   derivation?: string;
 }
 export interface ModelFigure {
-  source: "illustrative-model";
+  source: "model-estimate";
   label: string; value: Value; unit: Unit;
   /** Arithmetic, or "scenario assumption" for a chosen input. */
   basis: string;
 }
 export interface Hypothesis {
-  source: "ab-hypothesis";
+  source: "hypothesis";
   label: string; value: Value; unit: Unit;
   direction: "up" | "down";
   /** "level" is a value to reach, such as below 1.8%. The default is a change from the baseline. */
@@ -26,7 +26,7 @@ export interface Hypothesis {
 }
 /** Limits are targets we chose, so they are tagged as hypotheses too. */
 export interface Guardrail {
-  source: "ab-hypothesis";
+  source: "hypothesis";
   metric: string; limit: string; onBreach: string;
 }
 
@@ -55,7 +55,7 @@ export interface TraceStep {
 /** Links to other projects carry no metrics, so projects cannot be blended. Add one only when its page exists. */
 export interface SiblingLink { slug: string; name: string; domain: string }
 
-export type Source = "dossier-summary" | "illustrative-model" | "ab-hypothesis";
+export type Source = "reported" | "model-estimate" | "hypothesis";
 
 /** One table, one source class. Omit `source` for a table with no figures. */
 export interface SourcedTable {
@@ -72,21 +72,27 @@ export interface DispatchOption {
 
 export interface Kpi { label: string; display: string; unit?: string; note: string; figure: DossierFigure }
 
+export interface Tldr { term: string; text: string; source?: Source }
+export interface PageLink { name: string; href: string }
+
 export interface ZeptoPage {
   slug: "zepto";
   seo: { title: string; description: string; canonical: string };
-  title: string; summary: string;
+  badges: readonly string[];
+  title: string; tldr: readonly Tldr[];
+  tagKey: readonly { source: Source; meaning: string }[];
   disclaimer: string;
   kpis: readonly Kpi[];
   decisions: readonly { title: string; text: string }[];
   dispatch: readonly DispatchOption[];
   scoring: readonly { term: string; text: string }[];
-  leaks: SourcedTable; policies: SourcedTable; roadmap: SourcedTable; failures: SourcedTable;
-  traceHighlights: readonly { at: string; title: string; text: string }[];
+  leaks: SourcedTable; leakWorkings: SourcedTable; policies: SourcedTable; morePolicies: SourcedTable;
+  roadmap: SourcedTable; tenYear: SourcedTable; failures: SourcedTable; moreFailures: SourcedTable;
   unknowns: string;
   cases: readonly CaseStudy[];
   trace: readonly TraceStep[];
-  siblings: readonly SiblingLink[];
-  /** null hides the link until an address is supplied. */
+  /** Only link to pages that exist. */
+  previous: PageLink; next: PageLink;
+  /** Slots for [REPO_URL] and [NOTES_URL]. null hides the link until an address is supplied. */
   links: { repoUrl: string | null; notesUrl: string | null };
 }
