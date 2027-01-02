@@ -14,12 +14,13 @@ main.grid>.band{margin-block:0}main.grid>.hero{margin-top:12px}
 @media(max-width:480px){.menu.menu .book{padding-inline:14px}}
 
 /* Mock screens: a small drawing of an app, in real text */
-.mock{width:100%;max-width:300px;margin-inline:auto;padding:18px 16px 16px;display:flex;flex-direction:column;gap:12px;border:7px solid var(--deep);border-radius:var(--radius-large);background:var(--white);color:var(--deep);font-size:var(--size-tag);line-height:1.4}
+.mock{width:100%;max-width:300px;min-height:318px;margin-inline:auto;padding:18px 16px 16px;display:flex;flex-direction:column;gap:12px;border:7px solid var(--deep);border-radius:var(--radius-large);background:var(--white);color:var(--deep);font-size:var(--size-tag);line-height:1.4}
 .mock p{margin:0}
 .mock .top-line{display:flex;justify-content:space-between;align-items:center;gap:8px}.mock .top-line b{font:700 var(--size-title)/1.2 var(--font-head)}.mock .top-line span{flex:none;padding:2px 10px;border-radius:var(--radius-pill);background:var(--mist);font-weight:600}
 .mock ul{list-style:none;margin:0;padding:0}.mock li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--hairline)}.mock li b{text-align:right}
 .mock .note{padding:10px 12px;border-radius:var(--radius-small);background:var(--lime)}
 .mock .press{display:grid;place-items:center;min-height:40px;padding:6px 12px;border-radius:var(--radius-pill);background:var(--green);color:var(--white);font-weight:600;text-align:center}
+.mock .note{margin-top:auto}
 .mock .press+.press{background:none;color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep)}
 
 /* Lift and lean. motion.js sets --rx and --ry from the pointer. */

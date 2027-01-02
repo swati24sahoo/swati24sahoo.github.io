@@ -13,6 +13,7 @@ export function SiteHeader() {
             <a href="/work/">Work</a>
             <a className="max-[899px]:hidden" href="/#career">Career</a>
             <a className="max-[899px]:hidden" href="/#services">Services</a>
+            <a className="max-[899px]:hidden" href="/insights/">Insights</a>
             <a className="max-[560px]:hidden" href="/#contact">Contact</a>
             <a className="book" href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener" aria-label="Book a meeting">Book<span className="max-[359px]:hidden">&nbsp;a meeting</span></a>
           </nav>

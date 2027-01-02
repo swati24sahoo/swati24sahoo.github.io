@@ -4,6 +4,7 @@
 import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { zepto } from "../src/content/zepto.ts";
+import { insights } from "../src/content/insights.ts";
 
 const companies = [zepto]; // Add each new company here too. The build fails if a page's picture is missing.
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -50,6 +51,10 @@ for (const c of companies) {
     card: `<b>${s.card.figure}</b><p>${s.card.label}</p><span class="tag ${s.card.source}">${tags[s.card.source]}</span>`,
   });
 }
+
+const article = (name, point, size) => `${orbs}<div class="say" style="width:940px"><span class="kind">Insights on payments</span><h1 style="font-size:${size}px;margin:28px 0 20px">${name}</h1><p class="point">${point}</p><p class="foot"><b>Swati Sahoo</b>swatisahoo.com</p></div>`;
+pictures.insights = article("UPI, NCMC and payment products", "Short articles, with a decision and a trade-off in each.", 76);
+for (const a of insights) pictures[`insight-${a.slug}`] = article(a.title, a.point, 66);
 
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
