@@ -29,7 +29,7 @@ export function KpiStrip({ title, items }: { title: string; items: readonly Kpi[
         {items.map((k, i) => (
           <div key={k.label} style={{ "--i": i } as CSSProperties} className="lift rounded-3xl border border-white/60 bg-figure p-3.5 text-label min-[700px]:p-5">
             <dt>{k.label}</dt>
-            <dd className="my-1 font-display text-h3 font-bold leading-tight tracking-tight">{k.display}{k.unit && <small className="ml-1 text-label tracking-normal">{k.unit}</small>}</dd>
+            <dd className="my-1 font-display text-h3 font-bold leading-tight tracking-tight">{k.display}{k.unit && <>{" "}<small className="inline-block text-label tracking-normal">{k.unit}</small></>}</dd>
             <dd>{k.note}</dd>
           </div>
         ))}
