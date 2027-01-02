@@ -64,7 +64,7 @@ The station illustration has its own shades of these colours inside the drawing.
 | Name | Value | Used for |
 |---|---|---|
 | `--glass-light` | `rgba(255,255,255,.46)` | Glass on light sections |
-| `--glass-dark` | `rgba(0,40,31,.74)` | Glass over the picture, and behind pop-ups |
+| `--glass-dark` | `rgba(0,40,31,.74)` | Glass over the picture |
 | `--glass-tint` | `rgba(255,255,255,.12)` | Glass on dark green |
 | `--glass-edge` | `rgba(255,255,255,.62)` | Light glass border |
 | `--glass-edge-dark` | `rgba(255,255,255,.24)` | Dark glass border |
@@ -95,8 +95,8 @@ The pages under `/work` use the same colours, fonts and glass cards as the home 
 ## Rules
 
 - Keep the order: opening, how I work, results, case studies, current work, career, skills, contact.
-- The opening has one headline, one short summary, two buttons and three pieces of key work. Nothing else goes there.
-- Book a meeting (calendar icon, filled) opens Calendly in a new tab and is the only way to book. The call button (phone icon, outlined) opens a pop-up, or dials once `PHONE` is set in `site/index.html`.
+- The opening has one headline, one short summary, one button and three pieces of key work. Nothing else goes there.
+- Book a meeting (calendar icon, filled) opens Calendly in a new tab and is the only way to book.
 - Lead with the work, then the job title. The site has no education section.
 - One idea per card. No second accent colour, no extra fonts.
 - Motion only plays on arrival or when someone picks a payment, and it stops for people who prefer reduced motion.
