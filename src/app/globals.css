@@ -59,6 +59,14 @@
   /* One link covers the whole card. */
   .cover { position: relative; }
   .cover .button::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+  /* Five cards: two wide, then three. Other counts fill rows of three. */
+  .study-cards { display: grid; gap: var(--gap); }
+  @media (min-width: 700px) { .study-cards { grid-template-columns: 1fr 1fr; } .study-cards > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+  @media (min-width: 1000px) {
+    .study-cards { grid-template-columns: repeat(6, 1fr); }
+    .study-cards > *, .study-cards > :last-child:nth-child(odd) { grid-column: span 2; }
+    .study-cards:has(> :last-child:nth-child(3n + 2)) > :nth-child(-n + 2) { grid-column: span 3; }
+  }
   .tag { display: inline-block; padding: 0 9px; border: 1.5px solid; border-radius: 4px; font: 600 var(--size-tag)/1.6 var(--font-body); letter-spacing: 0; white-space: nowrap; vertical-align: middle; }
   .tag-model-estimate { border-style: dashed; }
   .tag-hypothesis { border-style: dotted; }

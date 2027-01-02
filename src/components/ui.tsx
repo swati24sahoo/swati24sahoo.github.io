@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { SiblingLink, Source, SourcedTable } from "@/content/schema";
+import type { Source, SourcedTable } from "@/content/schema";
 
 const SOURCE_NAMES: Record<Source, string> = {
   "reported": "Reported",
@@ -41,16 +41,3 @@ export function TagKey({ items }: { items: readonly { source: Source; meaning: s
 /** Shows nothing until the address is known, so there is never a dead link. */
 export const ResourceLink = ({ name, url }: { name: string; url: string | null }) =>
   url && <a className="inline-flex min-h-11 items-center rounded-full border px-4 text-label underline" href={url}>{name}</a>;
-
-export function SiblingCards({ items }: { items: readonly SiblingLink[] }) {
-  return (
-    <ul className="grid gap-5 min-[700px]:grid-cols-3">
-      {items.map(s => (
-        <li key={s.slug} className="grid justify-items-start gap-2 rounded-[14px] bg-inner p-5">
-          <h3 className="text-title"><a className="underline" href={`/work/${s.slug}/`}>{s.name}</a></h3>
-          <p>{s.domain}</p>
-        </li>
-      ))}
-    </ul>
-  );
-}

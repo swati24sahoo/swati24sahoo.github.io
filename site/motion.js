@@ -101,7 +101,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
 
   // Mark the pressed case-study card, so it can open into the page
   document.addEventListener("click", e => {
-    const card = e.target.closest?.('a[href*="/work/zepto"]')?.closest("article");
+    const card = e.target.closest?.('a[href^="/work/"]')?.closest("article");
     if (!card) return;
     document.querySelectorAll(".opened").forEach(el => el.classList.remove("opened"));
     card.classList.add("opened");
