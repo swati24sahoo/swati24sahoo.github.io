@@ -45,7 +45,6 @@ a{color:inherit}
 .ico{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .act{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .cta{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:8px 26px 8px 22px;border:2px solid var(--coral);border-radius:var(--radius-pill);background:var(--coral);color:var(--deep);font-weight:600;font-size:var(--size-lead);text-decoration:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
-.cta.ring{background:none;border-color:var(--lime);color:var(--lime)}
 .cta:hover{background:var(--white);border-color:var(--white);color:var(--deep);transform:translateY(-2px)}
 .cta:active{transform:none}
 .picks{display:grid;gap:var(--gap);grid-template-columns:1fr 1fr;align-content:center}
@@ -120,33 +119,21 @@ dd,.stops div+div{margin-top:8px}
 .door{display:flex;align-items:center;gap:18px;text-decoration:none;transition:background .2s,color .2s}
 .door>span{flex:1}.door b{display:block;font:700 var(--size-h3)/1.15 var(--font-head);letter-spacing:-.025em}.door span span{display:block;margin-top:6px}
 .door.full{background:var(--deep);color:var(--white)}.door:hover{background:var(--white);color:var(--deep)}
-/* pop-ups */
-dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:var(--card-pad);border:0;border-radius:var(--radius);background:var(--lime);color:var(--deep);box-shadow:var(--glass-shadow);overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:var(--glass-dark);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-dialog h2{font-size:var(--size-h3);padding-right:56px}dialog h2+p{margin-top:10px;padding-right:20px}
-dialog[open]{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
-html:has(dialog[open]){overflow:hidden}
-.shut{position:absolute;right:16px;top:16px;display:grid;place-items:center;width:var(--target);height:var(--target);padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}.shut:hover{background:var(--white)}
-dialog form{display:grid;gap:22px;margin-top:22px}
-label.field{font-weight:600}
-.fields{display:grid;gap:var(--gap)}
-.field input{display:block;width:100%;min-height:var(--target);margin-top:8px;padding:8px 16px;border:1px solid var(--deep);border-radius:var(--radius-small);background:var(--white);color:var(--deep);font:400 var(--size-body) var(--font-body)}
-dialog .go{margin-top:0}.msg:empty{display:none}
 footer{background:var(--coral)}
 footer p{margin-top:14px;font-size:var(--size-lead)}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.go a,.go button{display:inline-flex;align-items:center;min-height:var(--target);padding:10px 22px;border-radius:var(--radius-pill);background:var(--deep);color:var(--white);font-weight:600;font-size:var(--size-label);text-decoration:none;border:1px solid var(--deep);overflow-wrap:anywhere;transition:background .2s,color .2s}
-.go button{font-family:inherit;cursor:pointer}.go a+a,.go button+button{background:var(--glass-light);color:var(--deep)}.go a:hover,.go button:hover{background:var(--white);color:var(--deep)}
-footer :focus-visible,dialog :focus-visible{outline-color:var(--deep)}
+.go a{display:inline-flex;align-items:center;min-height:var(--target);padding:10px 22px;border-radius:var(--radius-pill);background:var(--deep);color:var(--white);font-weight:600;font-size:var(--size-label);text-decoration:none;border:1px solid var(--deep);overflow-wrap:anywhere;transition:background .2s,color .2s}
+.go a+a{background:var(--glass-light);color:var(--deep)}.go a:hover{background:var(--white);color:var(--deep)}
+footer :focus-visible{outline-color:var(--deep)}
 .t{font:700 21px var(--font-head);fill:var(--deep);text-anchor:middle}.l{text-anchor:end}
 @media(max-width:899px){.stage .glass{border-radius:0;border-width:1px 0 0}}
 @media(max-width:999px){.hero .orb{--d:340px!important}.hero .orb+.orb{display:none}}
 @media(max-width:480px){.cta{width:100%}.stat{padding:18px}.menu .glass{padding-inline:14px}nav{gap:8px}.pay button{padding-inline:4px;flex:1 0 auto}}
-@media(min-width:640px){.fields{grid-template-columns:1fr 1fr}.kit .cards,.how .cards{grid-template-columns:1fr 1fr}.kit .cards>:last-child{grid-column:span 2}.touch{grid-template-columns:1fr 1fr}.touch>:first-child{grid-column:1/-1}}
+@media(min-width:640px){.kit .cards,.how .cards{grid-template-columns:1fr 1fr}.kit .cards>:last-child{grid-column:span 2}}
 @media(min-width:760px){.feature{grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}.blocks{grid-template-columns:1fr 1fr;--g:calc(max(0px,(100vw - var(--width))/2) + var(--gutter))}.blocks article{padding-inline:clamp(16px,2vw,28px)}.blocks article:nth-child(odd){padding-left:var(--g)}.blocks article:nth-child(even){padding-right:var(--g)}
 .stops .glass{display:grid;grid-template-columns:120px 1.25fr 1.2fr;gap:24px}.stops div+div{margin:0}}
 @media(min-width:900px){.stage .art svg{height:460px;aspect-ratio:auto}.stage .glass{position:absolute;left:28px;bottom:28px;width:448px}}
-@media(min-width:1000px){.top{grid-template-columns:1.08fr 1fr;gap:64px;min-height:min(100svh - 84px,760px);padding-block:32px 64px}.how .cards{grid-template-columns:repeat(4,1fr);gap:32px}}
+@media(min-width:1000px){.touch{grid-template-columns:1.2fr 1fr}.top{grid-template-columns:1.08fr 1fr;gap:64px;min-height:min(100svh - 84px,760px);padding-block:32px 64px}.how .cards{grid-template-columns:repeat(4,1fr);gap:32px}}
 @media(min-width:1100px){.cols{grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}.kit .cards{grid-template-columns:repeat(3,1fr)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--white)}.glass.dark,.glass.tint{background:var(--deep)}}
 @media(prefers-reduced-transparency:reduce){.glass{background:var(--white);backdrop-filter:none}.glass.dark,.glass.tint{background:var(--deep)}}
@@ -160,7 +147,7 @@ footer :focus-visible,dialog :focus-visible{outline-color:var(--deep)}
 <div class="say">
 <h1>I turn complex systems into products people can rely on</h1>
 <p>I’m Swati Sahoo. For 14+ years I’ve worked across payments, banking, telecom, health insurance and retail, from finding the problem to designing the system, shipping it and measuring what changed.</p>
-<div class="act"><a class="cta" href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M8.6 15.2l2.3 2.2 4.4-4.4"/></svg><span>Book a meeting</span></a><a class="cta ring" data-open="call" href="mailto:swatisahoo4803@gmail.com?subject=Call%20back%20request"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.5H5.4A1.9 1.9 0 0 0 3.5 5.6C4.2 13.700 10.300 19.800 18.400 20.500a1.900 1.900 0 0 0 2.100-1.900v-2.800l-4.300-1.800-1.900 2.200a13 13 0 0 1-6.500-6.500l2.200-1.900z"/></svg><span>Request a call back</span></a></div>
+<div class="act"><a class="cta" href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M8.6 15.2l2.3 2.2 4.4-4.4"/></svg><span>Book a meeting</span></a></div>
 </div>
 <div class="picks">
 <article class="glass pick"><h2>Zepto: where an order loses margin and trust</h2><p>My independent case study follows one grocery order through four weak points.</p>
@@ -240,36 +227,12 @@ footer :focus-visible,dialog :focus-visible{outline-color:var(--deep)}
 
 </main>
 <footer id="contact" class="band"><span class="orb" style="--d:440px;--o:var(--lime);right:-40px;top:-30%"></span><span class="orb" style="--d:300px;--o:var(--green);left:34%;bottom:-46%"></span><div class="in touch"><div class="glass"><h2>Let’s talk</h2><p>Bring a product problem, a role or a question about the work.</p><div class="go"><a href="mailto:swati24sahoo@gmail.com">swati24sahoo@gmail.com</a><a href="https://www.linkedin.com/in/swati-sahoo-27738215">LinkedIn</a><a href="https://github.com/swati24sahoo">GitHub</a></div></div>
-<a id="book" class="glass door full" href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M8.6 15.2l2.3 2.2 4.4-4.4"/></svg><span><b>Book a meeting</b><span>Choose a 30-minute time in my calendar. Opens in a new tab.</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<a class="glass door" data-open="call" href="mailto:swatisahoo4803@gmail.com?subject=Call%20back%20request"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.5H5.4A1.9 1.9 0 0 0 3.5 5.6C4.2 13.700 10.300 19.800 18.400 20.500a1.900 1.900 0 0 0 2.100-1.900v-2.800l-4.300-1.800-1.900 2.200a13 13 0 0 1-6.500-6.500l2.200-1.900z"/></svg><span><b>Request a call back</b><span>Leave your number and I’ll ring you.</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></footer>
-<dialog id="call" aria-labelledby="cl"><button type="button" class="shut" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="cl">Request a call back</h2><p>Leave your number and I’ll ring you. Your details go only into the email you send me.</p>
-<form><div class="fields"><label class="field">Your name<input name="who" autocomplete="name" maxlength="80" required></label><label class="field">Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="24" pattern="[+0-9 \(\)\-]{7,24}" title="Use digits, with your country code if you are outside India" required></label></div>
-<label class="field">Best time to ring, and what it’s about (optional)<input name="about" maxlength="200"></label>
-<p class="msg" role="status"></p>
-<div class="go"><button value="mail">Send request by email</button><button value="gmail">Send with Gmail</button></div></form></dialog>
+<a id="book" class="glass door full" href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M8.6 15.2l2.3 2.2 4.4-4.4"/></svg><span><b>Book a meeting</b><span>Choose a 30-minute time in my calendar. Opens in a new tab.</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></footer>
 <script>{
 const N={tap:"I defined tap-and-go journeys for NCMC, India’s common card for public transport.",scan:"QR payments are one of the everyday uses I defined for ISG’s consumer platform.",upi:"UPI, QR and transit payments all sit within the consumer platform I lead at ISG."};
 const B=[...document.querySelectorAll(".pay button")],S=document.querySelector(".scene");
 B.forEach(b=>b.onclick=()=>{B.forEach(x=>x.setAttribute("aria-pressed",x===b));S.dataset.m="";S.getBoundingClientRect();S.dataset.m=b.dataset.k;document.getElementById("note").textContent=N[b.dataset.k]});
 document.getElementById("x").innerHTML=[["Gift","#ff6f59","#f0543d","#00281f"],["Expense","#00463c","#0d6354","#fff"],["Meals","#e6f5c8","#cfe6a4","#00281f"]].map(([n,a,c,t],i)=>`<g transform="translate(${70+i*18} ${20+i*92})"><rect x="8" y="10" width="380" height="236" rx="22" fill="#00281f" opacity=".22"/><rect width="380" height="236" rx="22" fill="${a}" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><path d="M0 150c110-90 230 40 380-60v124a22 22 0 0 1-22 22H22a22 22 0 0 1-22-22z" fill="${c}"/><text x="26" y="50" style="font:700 30px var(--font-head);fill:${t}">${n}</text><rect x="26" y="112" width="54" height="40" rx="8" fill="#fff"/><path d="M26 132h54M53 112v40" stroke="#00463c" stroke-width="2"/></g>`).join("");
-}{
-// Add a number with country code, such as "+91...", to turn the call back button into "Call me".
-const PHONE="",EMAIL="swatisahoo4803@gmail.com";
-const C=document.querySelector("#call form"),Q=C.querySelector(".msg");
-const send=(via,subject,lines)=>{const s=encodeURIComponent(subject),b=encodeURIComponent(lines.join("\r\n"));
-if(via==="gmail")window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${s}&body=${b}`,"_blank","noopener");
-else location.href=`mailto:${EMAIL}?subject=${s}&body=${b}`};
-C.onsubmit=e=>{e.preventDefault();const about=C.about.value.trim();
-send(e.submitter?.value,"Call back request",["Hi Swati,","",`Please call me on ${C.phone.value.trim()}.`,...(about?[`Details: ${about}`]:[]),"",C.who.value.trim()]);
-Q.textContent="Your request is ready in your email. Press send there, and I’ll ring you."};
-const D=document.getElementById("call"),open=()=>{if(!D.open)D.showModal()};
-document.querySelectorAll("[data-open]").forEach(a=>{
-if(PHONE){a.href="tel:"+PHONE.replace(/[^+\d]/g,"");(a.querySelector("b")||a.querySelector("span")).textContent="Call me";const t=a.querySelector("b+span");if(t)t.textContent=PHONE;return}
-a.setAttribute("role","button");a.setAttribute("aria-haspopup","dialog");
-a.onclick=e=>{e.preventDefault();open()};a.onkeydown=e=>{if(e.key===" "){e.preventDefault();open()}}});
-D.querySelector(".shut").onclick=()=>D.close();
-// A press that starts and ends on the backdrop closes the pop-up.
-let out=0;D.onpointerdown=e=>out=e.target===D;D.onclick=e=>{if(out&&e.target===D)D.close()};
 }</script>
 </body>
 </html>
