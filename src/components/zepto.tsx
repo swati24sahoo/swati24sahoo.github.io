@@ -1,4 +1,4 @@
-import type { CaseStudy, DispatchOption, Hypothesis, Kpi, Unit, Value } from "@/content/schema";
+import type { CaseStudy, Tldr, DispatchOption, Hypothesis, Kpi, Unit, Value } from "@/content/schema";
 import { SourceTag } from "./ui";
 
 const number = (n: number) => n.toLocaleString("en-IN");
@@ -21,7 +21,7 @@ function formatTarget({ value, unit, direction, kind }: Hypothesis) {
 export function KpiStrip({ items }: { items: readonly Kpi[] }) {
   return (
     <div className="mt-5">
-      <p className="mb-3 text-white">FY26 at a glance <SourceTag source="dossier-summary" /></p>
+      <p className="mb-3 text-white">FY26 at a glance <SourceTag source="reported" /></p>
       <dl className="grid grid-cols-2 gap-2.5 min-[700px]:gap-4 min-[900px]:grid-cols-4">
         {items.map(k => (
           <div key={k.label} className="rounded-3xl border border-white/60 bg-figure p-3.5 text-label min-[700px]:p-5">
@@ -32,6 +32,19 @@ export function KpiStrip({ items }: { items: readonly Kpi[] }) {
         ))}
       </dl>
     </div>
+  );
+}
+
+export function TldrStrip({ items }: { items: readonly Tldr[] }) {
+  return (
+    <dl aria-label="Summary" className="grid gap-x-6 border-y border-white/30 min-[700px]:grid-cols-2 min-[1000px]:grid-cols-4">
+      {items.map(i => (
+        <div key={i.term} className="grid content-start gap-1 py-4">
+          <dt className="text-label font-semibold text-lime">{i.term}</dt>
+          <dd className="text-label">{i.text} {i.source && <SourceTag source={i.source} />}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -49,7 +62,7 @@ export function DispatchLanes({ options }: { options: readonly DispatchOption[] 
         return (
           <div key={o.name} className="grid gap-2 rounded-[14px] bg-inner p-5">
             <h3 className="text-title">{o.name}</h3>
-            <div className="grid grid-cols-[48px_1fr] items-center gap-x-2.5 gap-y-2 text-label" aria-hidden="true">
+            <div className="grid grid-cols-[44px_1fr] items-center gap-x-1.5 gap-y-2 text-label" aria-hidden="true">
               <span>Store</span>
               <div className="track">
                 <Bar from={0} to={o.packed} className="bg-leaf">Pack</Bar>
@@ -57,7 +70,7 @@ export function DispatchLanes({ options }: { options: readonly DispatchOption[] 
               </div>
               <span>Rider</span>
               <div className="track">
-                <Bar from={0} to={o.riderArrives} className="border-[1.5px] border-green">To store</Bar>
+                <Bar from={0} to={o.riderArrives} className="border-[1.5px] border-green">Pickup</Bar>
                 <Bar from={leaves} to={o.delivered} className="bg-green text-white">To door</Bar>
               </div>
             </div>
@@ -76,17 +89,17 @@ export function CaseRecord({ study, titles }: { study: CaseStudy; titles: Record
       <div className="grid gap-5 pb-6 text-label">
         <p>{study.problem}</p>
         <div className="grid gap-x-10 gap-y-5 min-[700px]:grid-cols-2">
-          <div><h4 className="mb-2">Baseline</h4>
-            <ul className="grid gap-2">{study.baseline.map(b => <li key={b.label}><b>{format(b.value, b.unit)}</b> {b.label} <SourceTag source={b.source} /></li>)}</ul></div>
-          <div><h4 className="mb-2">Fix</h4>
+          <div><h3 className="mb-2">Baseline</h3>
+            <ul className="grid gap-2">{study.baseline.map(b => <li key={b.label}><b>{format(b.value, b.unit)}</b> {b.label} <SourceTag source={b.source} />{b.source === "reported" && b.derivation && ` Calculated: ${b.derivation}`}</li>)}</ul></div>
+          <div><h3 className="mb-2">Fix</h3>
             <ul className="grid gap-2">{study.fix.map(f => <li key={f}>{f}</li>)}</ul></div>
-          <div><h4 className="mb-2">Targets <SourceTag source="ab-hypothesis" /></h4>
+          <div><h3 className="mb-2">Targets <SourceTag source="hypothesis" /></h3>
             <ul className="grid gap-2">{study.targets.map(t => <li key={t.label}><b>{formatTarget(t)}</b> {t.label}. Baseline: {t.baseline ?? "none yet"}</li>)}</ul></div>
-          <div><h4 className="mb-2">Guardrails <SourceTag source="ab-hypothesis" /></h4>
+          <div><h3 className="mb-2">Guardrails <SourceTag source="hypothesis" /></h3>
             <ul className="grid gap-2">{study.guardrails.map(g => <li key={g.metric}><b>{g.metric}:</b> {g.limit}. If it breaks: {g.onBreach[0].toLowerCase() + g.onBreach.slice(1)}</li>)}</ul></div>
         </div>
-        {study.tensions.map(t => <div key={t.issue}><h4 className="mb-1">Conflict with “{titles[t.with]}”</h4><p>{t.issue}. <b>{t.resolution}.</b></p></div>)}
-        <div><h4 className="mb-1">Still unknown</h4><p>{study.openQuestions.join("; ")}.</p></div>
+        {study.tensions.map(t => <div key={t.issue}><h3 className="mb-1">Conflict with “{titles[t.with]}”</h3><p>{t.issue}. <b>{t.resolution}.</b></p></div>)}
+        <div><h3 className="mb-1">Still unknown</h3><p>{study.openQuestions.join("; ")}.</p></div>
       </div>
     </details>
   );

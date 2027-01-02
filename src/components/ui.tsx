@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import type { SiblingLink, Source, SourcedTable } from "@/content/schema";
 
 const SOURCE_NAMES: Record<Source, string> = {
-  "dossier-summary": "Dossier Summary",
-  "illustrative-model": "Illustrative Model",
-  "ab-hypothesis": "A/B Hypothesis",
+  "reported": "Reported",
+  "model-estimate": "Model / Estimate",
+  "hypothesis": "Hypothesis",
 };
 
 export const SourceTag = ({ source }: { source: Source }) => <span className={`tag tag-${source}`}>{SOURCE_NAMES[source]}</span>;
@@ -26,6 +26,15 @@ export function DataTable({ table, label }: { table: SourcedTable; label: string
         ))}
       </tbody>
     </table>
+  );
+}
+
+/** Where each kind of number comes from. Shown once, near the top of the page. */
+export function TagKey({ items }: { items: readonly { source: Source; meaning: string }[] }) {
+  return (
+    <ul className="flex flex-wrap gap-x-6 gap-y-2 text-label">
+      {items.map(i => <li key={i.source}><SourceTag source={i.source} /> {i.meaning}</li>)}
+    </ul>
   );
 }
 
