@@ -88,7 +88,7 @@ export interface Study {
 /** One company, at /work/<slug>/, holding any number of case studies in reading order. */
 export interface Company {
   slug: string; name: string;
-  seo: Seo; ogImage: string;
+  seo: Seo;
   /** Shown on /work. */
   card: string;
   badges: readonly string[];

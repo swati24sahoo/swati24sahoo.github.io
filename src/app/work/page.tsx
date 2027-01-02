@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata, shareImage } from "@/components/case-study";
 import { companies, companyPath, studyPath } from "@/content/companies";
 
 const title = "Work | Swati Sahoo";
 const description = "Product case studies by Swati Sahoo, grouped by company: quick-commerce margin, customer trust and dispatch.";
-export const metadata: Metadata = {
-  title, description,
-  alternates: { canonical: "/work/" },
-  openGraph: { title, description, url: "/work/", type: "website", images: ["/og-zepto.png"] },
-};
+export const metadata: Metadata = pageMetadata({ title, description }, "/work/", shareImage(companies[0]), "website");
 
 export default function WorkPage() {
   return (

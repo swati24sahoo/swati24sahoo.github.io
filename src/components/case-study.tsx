@@ -85,10 +85,19 @@ export function DispatchLanes({ options }: { options: readonly DispatchOption[] 
   );
 }
 
-export const pageMetadata = ({ title, description }: Seo, path: string, image: string): Metadata => ({
+interface ShareImage { url: string; width: number; height: number; alt: string }
+
+/** The picture shown when a page's link is shared. scripts/make-share-pictures.mjs draws it. */
+export const shareImage = (company: Company, study?: Study): ShareImage => ({
+  url: `/share/${study ? `${company.slug}-${study.slug}` : company.slug}.png`,
+  width: 1200, height: 630,
+  alt: study ? `${company.name} case study by Swati Sahoo: ${study.name}. ${study.title}` : `${company.name} case studies by Swati Sahoo. ${company.title}`,
+});
+
+export const pageMetadata = ({ title, description }: Seo, path: string, image: ShareImage, type: "article" | "website" = "article"): Metadata => ({
   title, description,
   alternates: { canonical: path },
-  openGraph: { title, description, url: path, type: "article", images: [image] },
+  openGraph: { title, description, url: path, type, images: [image] },
   twitter: { card: "summary_large_image", title, description, images: [image] },
 });
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Crumb, DispatchLanes, KpiStrip, Opening, pageMetadata, StudyCards, traceTable } from "@/components/case-study";
+import { Crumb, DispatchLanes, KpiStrip, Opening, pageMetadata, shareImage, StudyCards, traceTable } from "@/components/case-study";
 import { PrevNext, Section } from "@/components/shell";
 import { DataTable, Lead, ResourceLink, SourceTag, TagKey } from "@/components/ui";
 import { companies, companyPath, findCompany, studyPath } from "@/content/companies";
@@ -11,7 +11,7 @@ export const generateStaticParams = () => companies.map(c => ({ company: c.slug 
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const company = findCompany((await params).company);
-  return pageMetadata(company.seo, companyPath(company), company.ogImage);
+  return pageMetadata(company.seo, companyPath(company), shareImage(company));
 }
 
 export default async function CompanyPage({ params }: Props) {

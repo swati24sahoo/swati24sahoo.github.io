@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { baselineTable, Crumb, guardrailTable, neighbours, Opening, pageMetadata, TargetCards, Tensions, traceTable } from "@/components/case-study";
+import { baselineTable, Crumb, guardrailTable, neighbours, Opening, pageMetadata, shareImage, TargetCards, Tensions, traceTable } from "@/components/case-study";
 import { PrevNext, Section } from "@/components/shell";
 import { DataTable, Lead, SourceTag, TagKey } from "@/components/ui";
 import { companies, companyPath, findCompany, findStudy, studyPath } from "@/content/companies";
@@ -17,7 +17,7 @@ async function load({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { company, study } = await load(props);
-  return pageMetadata(study.seo, studyPath(company, study), company.ogImage);
+  return pageMetadata(study.seo, studyPath(company, study), shareImage(company, study));
 }
 
 export default async function StudyPage(props: Props) {
