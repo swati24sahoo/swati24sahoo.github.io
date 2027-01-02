@@ -11,7 +11,8 @@ export function SiteHeader() {
           <a href="/"><b className="font-display text-title">Swati Sahoo</b></a>
           <nav aria-label="Main" className="flex gap-2 min-[481px]:gap-4">
             <a href="/work/">Work</a>
-            <a href="/#career">Career</a>
+            <a href="/#services">Services</a>
+            <a className="max-[560px]:hidden" href="/#career">Career</a>
             <a href="/#contact">Contact</a>
           </nav>
         </div>

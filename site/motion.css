@@ -6,6 +6,7 @@
 .hero{margin-top:12px}
 main.grid>.band{margin-block:0}main.grid>.hero{margin-top:12px}
 .menu.menu{top:24px}
+@media(max-width:480px){.menu.menu b{font-size:var(--size-label)}.menu.menu nav{gap:4px}}
 
 /* Lift and lean. motion.js sets --rx and --ry from the pointer. */
 .lift,.tilt{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-color .2s,color .2s}
@@ -29,6 +30,8 @@ main.grid>.band{margin-block:0}main.grid>.hero{margin-top:12px}
 }
 
 @media(prefers-reduced-motion:no-preference){
+/* Services: the details settle in when a card is opened */
+.offers [open] .offer{animation:rise .45s cubic-bezier(.2,.8,.2,1)}
 /* Opening: cards are dealt from one pile */
 @keyframes deal{from{opacity:0;transform:translate(var(--from,0,60px)) rotate(var(--turn,0deg)) scale(.92)}}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
