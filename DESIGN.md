@@ -89,6 +89,7 @@ Swati asked for a card-based site with animation. `site/motion.css` and `site/mo
 - Pressing a case-study card opens it into its page, in browsers that support it.
 - The four "How I work" cards slide out of a loose pile and join into a chain as the section scrolls up. Below 1000px the chain runs downwards.
 - Percentages and minutes in the results count up once, when they come into view.
+- Services are cards that open one at a time, and their details settle in. The first is open on arrival.
 - The Zepto page has a thin reading bar at the top.
 - Nothing loops. Content is never hidden while it waits for an animation.
 - People who prefer reduced motion get the same cards, still.
@@ -111,9 +112,10 @@ The pages under `/work` use the same colours, fonts and glass cards as the home 
 
 ## Rules
 
-- Keep the order: opening, how I work, results, case studies, current work, career, skills, contact.
+- Keep the order: opening, how I work, results, case studies, services, current work, career, skills, contact.
 - The opening has one headline, one short summary, one button and three pieces of key work. Nothing else goes there.
 - Book a meeting (calendar icon, filled) opens Calendly in a new tab and is the only way to book. The contact section shows the next ten weekdays as a calendar, and each day opens Calendly on that date.
+- Each service says who it is for, what you get, how it runs and the proof. Show no prices unless Swati sets them. A payment link goes in that service's `data-pay`, which adds a "Book and pay" button.
 - Lead with the work, then the job title. The site has no education section.
 - One idea per card. No second accent colour, no extra fonts.
 - Motion follows the rules in Cards and motion.

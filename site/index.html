@@ -107,6 +107,28 @@ dd,.stops div+div{margin-top:8px}
 .feature{position:relative;display:grid;gap:28px;margin-top:36px}.feature p{margin-top:14px;max-width:54ch}
 .feature .go a:after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
 .feature .tag{display:inline-block;margin-top:18px;padding:0 9px;border:1.5px dashed;border-radius:4px;font-weight:600;font-size:var(--size-tag)}
+/* services */
+.help{background:var(--green);color:var(--white)}.help .in{display:grid;gap:28px}
+.offers{display:grid;gap:12px}
+.offers details{padding:0;transition:background .2s}
+.offers summary{display:flex;align-items:flex-start;gap:18px;min-height:var(--target);padding:20px clamp(18px,2vw,26px);border-radius:var(--radius);cursor:pointer;list-style:none}
+.offers summary::-webkit-details-marker{display:none}
+.offers summary>span{flex:1}.offers summary span span{display:block;margin-top:4px;text-wrap:pretty}
+.offers h3,.start h3{font-size:var(--size-title);line-height:1.25}
+.offers details:not([open]):hover{background:var(--mid)}
+.offers details[open]{background:var(--lime);color:var(--deep)}
+.turn{transition:transform .25s}.offers [open] .turn{transform:rotate(180deg)}
+.offer{padding:0 clamp(18px,2vw,26px) 26px}
+.offer dl{display:grid;gap:18px;padding-top:18px;border-top:1px solid var(--hairline)}
+.offer dt{font-size:var(--size-label)}.offer dd{margin-top:4px}
+.get li{position:relative;padding-left:22px}.get li+li{margin-top:4px}
+.get li:before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.proof{margin-top:20px;padding:16px 18px;border-radius:var(--radius-small);background:var(--white);font-weight:600}
+.offer .go{margin-top:20px}
+.start ol{margin-top:18px}.start li{position:relative;padding:0 0 20px 34px}.start li:last-child{padding-bottom:0}
+.start li:before{content:"";position:absolute;z-index:1;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--coral)}
+.start li:not(:last-child):after{content:"";position:absolute;left:7px;top:8px;bottom:-8px;width:4px;background:var(--lime)}
+.start b,.start li span{display:block}
 /* career: a deck of solid cards */
 .path h2{color:var(--white)}
 .stops{display:grid;gap:var(--gap);margin-top:36px}
@@ -138,13 +160,15 @@ footer p{margin-top:14px;font-size:var(--size-lead)}
 footer :focus-visible{outline-color:var(--deep)}
 .t{font:700 21px var(--font-head);fill:var(--deep);text-anchor:middle}.l{text-anchor:end}
 @media(max-width:899px){.stage .glass{border-radius:0 0 var(--radius) var(--radius);border-width:1px 0 0}}
-@media(max-width:999px){.hero .orb{--d:340px!important}.hero .orb+.orb{display:none}}
+@media(max-width:999px){.help .orb+.orb{display:none}.hero .orb{--d:340px!important}.hero .orb+.orb{display:none}}
+@media(max-width:560px){.menu .wide{display:none}}
 @media(max-width:480px){.days{gap:6px;padding:14px}.cal .mail{font-size:var(--size-title)}.line{font-size:var(--size-tag)}.blocks .orb{--d:190px!important}.cta{width:100%}.stat{padding:18px}.menu .glass{padding-inline:14px}nav{gap:8px}.pay button{padding-inline:4px;flex:1 0 auto}}
 @media(min-width:640px){.kit .cards{grid-template-columns:1fr 1fr}.kit .cards>:last-child{grid-column:span 2}}
 @media(min-width:760px){.feature{grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}.blocks{grid-template-columns:1fr 1fr}
 .stops .glass{display:grid;grid-template-columns:120px 1.25fr 1.2fr;gap:24px}.stops div+div{margin:0}}
 @media(min-width:900px){.stage .art svg{height:460px;aspect-ratio:auto}.stage .glass{position:absolute;left:28px;bottom:28px;width:448px}}
-@media(min-width:1000px){.cal .in{grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}.top{grid-template-columns:1.08fr 1fr;gap:64px;min-height:min(100svh - 84px,760px);padding-block:32px 64px}.how .cards{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:640px){.offer dl{grid-template-columns:1fr 1fr}.offer .get{grid-column:1/-1}}
+@media(min-width:1000px){.help .in{grid-template-columns:1fr 1.6fr;grid-template-rows:auto 1fr;gap:32px 64px}.offers{grid-column:2;grid-row:1/3}.start{position:sticky;top:100px;align-self:start}.cal .in{grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}.top{grid-template-columns:1.08fr 1fr;gap:64px;min-height:min(100svh - 84px,760px);padding-block:32px 64px}.how .cards{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:1100px){.cols{grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}.kit .cards{grid-template-columns:repeat(3,1fr)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--white)}.glass.dark,.glass.tint{background:var(--deep)}}
 @media(prefers-reduced-transparency:reduce){.glass{background:var(--white);backdrop-filter:none}.glass.dark,.glass.tint{background:var(--deep)}}
@@ -153,7 +177,7 @@ footer :focus-visible{outline-color:var(--deep)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="menu"><div class="in"><div class="glass dark"><a href="#main"><b>Swati Sahoo</b></a><nav aria-label="Main"><a href="#work">Work</a><a href="#career">Career</a><a href="#contact">Contact</a></nav></div></div></header>
+<header class="menu"><div class="in"><div class="glass dark"><a href="#main"><b>Swati Sahoo</b></a><nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a class="wide" href="#career">Career</a><a href="#contact">Contact</a></nav></div></div></header>
 <main><div class="hero band" id="main" tabindex="-1"><span class="orb" style="--d:560px;--o:var(--mid);right:-120px;top:-120px"></span><span class="orb" style="--d:300px;--o:var(--coral);right:-130px;bottom:-170px"></span><div class="in top">
 <div class="say">
 <h1>I turn complex systems into products people can rely on</h1>
@@ -189,6 +213,26 @@ footer :focus-visible{outline-color:var(--deep)}
 <section class="cases band" id="case-studies" aria-labelledby="cs"><span class="orb" style="--d:420px;--o:var(--leaf);right:-90px;top:-40px"></span><span class="orb" style="--d:300px;--o:var(--coral);left:-60px;bottom:-60px"></span><div class="in"><h2 id="cs">Case study</h2>
 <article class="glass feature rise tilt"><div><h3>Zepto: growth is there, margin and trust are not yet</h3><p>My independent case study on refunds, fees, stock accuracy and rider dispatch, with the limits that would make me stop.</p><div class="go"><a href="/work/zepto/">Read the Zepto case study</a></div></div>
 <div><div class="bars"><div><span>Nearest store <b>14 minutes</b></span><i class="lo"></i></div><div><span>Rider close by <b>12 minutes</b></span><i style="width:85.7%"></i></div></div><p class="tag">Model / Estimate, not company data</p></div></article></div></section>
+
+<!-- Services. To add a payment button to one, put its full https:// payment link in that service's data-pay="". Empty means no button. -->
+<section class="help band" id="services" aria-labelledby="s"><span class="orb" style="--d:460px;--o:var(--mid);right:-140px;top:-120px"></span><span class="orb" style="--d:320px;--o:var(--coral);left:-190px;bottom:-150px"></span><div class="in">
+<div class="ask"><h2 id="s">How I can help</h2><p class="intro">Six ways to work with me. Open one to see who it’s for and what you get.</p></div>
+<div class="offers">
+<details class="glass tint rise" name="service" id="service-payments" data-pay="" open><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M6.5 15h4"/></svg><span><h3>Payments product consulting</h3><span>Take a UPI, card, wallet or prepaid product from idea to launch.</span></span><svg class="ico turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary>
+<div class="offer"><dl><div><dt>Who it’s for</dt><dd>Fintechs, banks and businesses adding payments to their product</dd></div><div><dt>How it runs</dt><dd>A project with a clear end, or monthly support</dd></div><div class="get"><dt>What you get</dt><dd><ul><li>Product scope and a roadmap</li><li>Payment flows, including failures and refunds</li><li>API specifications your engineers can build from</li></ul></dd></div></dl><p class="proof">At ISG I’ve led a consumer payments platform from the first idea, with a 40-person team that delivered 12 sprints on schedule.</p><div class="go"><a href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener">Book a meeting</a></div></div></details>
+<details class="glass tint rise" name="service" id="service-partners" data-pay=""><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/></svg><span><h3>Partner and API onboarding</h3><span>Shorten the wait between signing a partner and going live.</span></span><svg class="ico turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary>
+<div class="offer"><dl><div><dt>Who it’s for</dt><dd>Platforms whose partners wait weeks to connect</dd></div><div><dt>How it runs</dt><dd>A review first, then help with the rollout if you want it</dd></div><div class="get"><dt>What you get</dt><dd><ul><li>A map of where partners wait, and why</li><li>A plan for a self-serve sandbox, webhooks and guides</li><li>Onboarding steps with an owner and a target for each</li></ul></dd></div></dl><p class="proof">At ISG, partner go-live fell from 12 weeks to under 2, and partner adoption grew 40% within 6 months.</p><div class="go"><a href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener">Book a meeting</a></div></div></details>
+<details class="glass tint rise" name="service" id="service-kyc" data-pay=""><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 20c.6-4 3.4-6 7-6 1.2 0 2.3.2 3.2.7M15.5 18l2 2 4-4.5"/></svg><span><h3>Sign-up and KYC improvement</h3><span>Find where new customers leave, and test what keeps them.</span></span><svg class="ico turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary>
+<div class="offer"><dl><div><dt>Who it’s for</dt><dd>Apps that lose customers between sign-up and first use</dd></div><div><dt>How it runs</dt><dd>A review first, then testing with your team</dd></div><div class="get"><dt>What you get</dt><dd><ul><li>A step-by-step review of where people leave</li><li>A ranked list of fixes</li><li>A/B test plans, with clear rules for when to stop</li></ul></dd></div></dl><p class="proof">At ISG, my A/B tests showed 22% higher KYC conversion when it starts with a phone number.</p><div class="go"><a href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener">Book a meeting</a></div></div></details>
+<details class="glass tint rise" name="service" id="service-ai" data-pay=""><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9.5 2.5V6M14.5 2.5V6M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5M10 12h4"/></svg><span><h3>AI in credit and operations</h3><span>Decide what AI can handle, and when a person steps in.</span></span><svg class="ico turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary>
+<div class="offer"><dl><div><dt>Who it’s for</dt><dd>Lenders and operations teams with a lot of manual review</dd></div><div><dt>How it runs</dt><dd>A project with a clear end, or monthly support</dd></div><div class="get"><dt>What you get</dt><dd><ul><li>A list of the decisions that suit AI, and those that don’t</li><li>Confidence limits and rules for human review</li><li>A way to measure accuracy and time saved</li></ul></dd></div></dl><p class="proof">At Silicon Valley Bank, AI-assisted credit reviews cut manual work by 65.4%. I set the rules for when a person must step in.</p><div class="go"><a href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener">Book a meeting</a></div></div></details>
+<details class="glass tint rise" name="service" id="service-checkout" data-pay=""><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14v17l-2.3-1.5-2.4 1.5-2.3-1.5-2.3 1.5-2.4-1.5L5 20.5zM9 8.5h6M9 12.5h6"/></svg><span><h3>Checkout and fee review</h3><span>See where prices, fees or refunds cost you trust.</span></span><svg class="ico turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary>
+<div class="offer"><dl><div><dt>Who it’s for</dt><dd>Consumer apps and online stores</dd></div><div><dt>How it runs</dt><dd>A one-time review, with a call to go through it</dd></div><div class="get"><dt>What you get</dt><dd><ul><li>A written review of your checkout, fee by fee</li><li>The main problems, ranked</li><li>The changes to test first</li></ul></dd></div></dl><p class="proof">See how I work in my <a href="/work/zepto/">Zepto case study</a>. It is independent analysis, not client work.</p><div class="go"><a href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener">Book a meeting</a></div></div></details>
+<details class="glass tint rise" name="service" id="service-mentoring" data-pay=""><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11.5h-8.5L7 20v-4H4zM8 8.7h8M8 12h5"/></svg><span><h3>Portfolio reviews and mentoring</h3><span>Show your product work clearly and prepare for interviews.</span></span><svg class="ico turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></summary>
+<div class="offer"><dl><div><dt>Who it’s for</dt><dd>Product managers, and business analysts moving into product</dd></div><div><dt>How it runs</dt><dd>One-to-one online sessions</dd></div><div class="get"><dt>What you get</dt><dd><ul><li>Written notes on your portfolio or case study</li><li>Practice with real interview-style questions</li><li>A short list of what to work on next</li></ul></dd></div></dl><p class="proof">I’ve worked as a product owner, a business analyst and a product manager, at IBM, Commonwealth Bank of Australia and Silicon Valley Bank.</p><div class="go"><a href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener">Book a meeting</a></div></div></details>
+</div>
+<div class="glass tint rise start"><h3>How we start</h3><ol><li><b>Meet for 30 minutes</b><span>Tell me what you need.</span></li><li><b>Agree the work</b><span>You get the scope, dates and price in writing.</span></li><li><b>Pay by invoice</b><span>By UPI or bank transfer.</span></li></ol></div>
+</div></section>
 
 <section class="isg band" aria-labelledby="i"><span class="orb" style="--d:420px;--o:var(--leaf);left:-140px;top:34%"></span><span class="orb" style="--d:300px;--o:var(--coral);left:34%;top:62%"></span><div class="in cols"><div><h2 id="i">Now building at ISG</h2><dl class="cards">
 <div class="glass rise lift"><dt>Consumer Choice Payments</dt><dd>A consumer payments platform I’ve led from the first idea. I own the roadmap, API specifications and payment flows, and coordinate a 40-person team that delivered 12 sprints on schedule.</dd></div>
@@ -249,6 +293,11 @@ document.getElementById("x").innerHTML=[["Gift","#ff6f59","#f0543d","#00281f"],[
 const box=document.querySelector(".days");if(box){const d=new Date(),f=o=>d.toLocaleDateString("en-IN",o);let h="";for(let n=0;n<10;){d.setDate(d.getDate()+1);if(d.getDay()%6===0)continue;n++;
 const iso=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")];
 h+=`<a href="https://calendly.com/swatisahoo/meetup?month=${iso[0]}-${iso[1]}&date=${iso.join("-")}" target="_blank" rel="noopener" aria-label="Book on ${f({weekday:"long",day:"numeric",month:"long"})}"><span>${f({weekday:"short"})}</span><b>${d.getDate()}</b><span>${f({month:"short"})}</span></a>`}box.innerHTML=h}
+}{
+// Services: keep the opened card in view when the one above it closes, and add "Book and pay" where a payment link is set.
+document.querySelectorAll(".offers details").forEach(d=>{
+d.addEventListener("toggle",()=>{if(d.open&&d.getBoundingClientRect().top<92)d.scrollIntoView()});
+if(d.dataset.pay.startsWith("https://")){const a=document.createElement("a");a.href=d.dataset.pay;a.target="_blank";a.rel="noopener";a.textContent="Book and pay";d.querySelector(".go").append(a)}});
 }</script>
 </body>
 </html>
