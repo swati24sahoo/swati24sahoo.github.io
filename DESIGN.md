@@ -91,8 +91,7 @@ Swati asked for a card-based site with animation. `site/motion.css` and `site/mo
 - Pressing a case-study card opens it into its page, in browsers that support it.
 - The four "How I work" cards slide out of a loose pile and join into a chain as the section scrolls up. Below 1000px the chain runs downwards.
 - Percentages and minutes in the results count up once, when they come into view.
-- Services are cards that open one at a time, and their details settle in. The first is open on arrival.
-- Company and case-study pages have a thin reading bar at the top.
+- Company, case-study and article pages have a thin reading bar at the top.
 - Nothing loops. Content is never hidden while it waits for an animation.
 - People who prefer reduced motion get the same cards, still.
 
@@ -109,6 +108,8 @@ The pages under `/work` use the same colours, fonts and glass cards as the home 
 
 - Every figure carries a source tag in words: Reported (solid border), Model / Estimate (dashed) or Hypothesis (dotted).
 - Never put two kinds of figure in the same table row.
+- Each case study opens with the decision: what was chosen, what was turned down and what it costs. Mock screens come next, and tables after them.
+- Mock screens use the `.mock` style and real text. They show one invented order, say so beside them, and never copy a company's own app.
 - Tables become label-and-value rows on phones. Nothing scrolls sideways.
 - Only finished case studies appear on the site.
 - `/work` lists companies. Each company has an overview page, and each of its case studies has its own page below it. Previous and Next stay within one company.
@@ -116,12 +117,15 @@ The pages under `/work` use the same colours, fonts and glass cards as the home 
 
 ## Rules
 
-- Keep the order: opening, how I work, results, case studies, services, current work, career, skills, contact.
-- The opening has one headline, one short summary, one button, Swati's photo and three pieces of key work. Nothing else goes there.
+- The site speaks to hiring managers first. Consulting is a smaller second option.
+- Keep the order: opening, case studies, results, current work, how I work, career, skills, services, insights, contact.
+- The opening has one headline, one short summary, one button, Swati's photo and four results. Nothing else goes there.
+- Book a meeting is the one main button. It stays in the menu on every page and screen size.
 - The photo is a cut-out (`site/swati-sahoo.webp`) on soft blush, chosen by Swati. Its background comes from the colours above, so it follows any palette change. Replace the file to change the photo, and keep its background transparent.
 - Book a meeting (calendar icon, filled) opens Calendly in a new tab and is the only way to book. The contact section shows the next ten weekdays as a calendar, and each day opens Calendly on that date.
-- Each service says who it is for, what you get and how it runs, in words that fit any industry. Employer names and results stay in the other sections. Show no prices unless Swati sets them. A payment link goes in that service's `data-pay`, which adds a "Book and pay" button.
-- Lead with the work, then the job title. The site has no education section.
+- There are three services. Each says what you get and how it runs, in words that fit any industry. Employer names and results stay in the other sections. Show no prices unless Swati sets them. A payment link goes in that service's `data-pay`, which adds a "Book and pay" button.
+- Each result shows Swati's role and the years they held it. Those years are not the measuring period, so never word them that way.
+- In the career section, lead with the work, then the job title. The site has no education section.
 - One idea per card. No second accent colour, no extra fonts.
 - Motion follows the rules in Cards and motion.
 - Every figure on the home page must come from Swati's resume. Case-study figures are the exception and must carry a source tag.

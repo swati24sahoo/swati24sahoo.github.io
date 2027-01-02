@@ -89,7 +89,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     };
     requestAnimationFrame(step);
   }), { threshold: 1, rootMargin: "-90px 0px -12% 0px" });
-  document.querySelectorAll(".blocks h3,.stat b,.feature .bars b").forEach(el => {
+  document.querySelectorAll(".blocks h3,.stat b").forEach(el => {
     const text = el.textContent, match = text.match(/\d+(?:\.\d+)?(?=%| minutes)/);
     if (!match || el.children.length) return;
     const number = document.createElement("x-n");

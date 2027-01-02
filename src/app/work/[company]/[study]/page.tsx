@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { baselineTable, Crumb, guardrailTable, neighbours, Opening, pageMetadata, shareImage, TargetCards, Tensions, traceTable } from "@/components/case-study";
+import { baselineTable, Crumb, DecisionCards, guardrailTable, MockScreens, neighbours, Opening, pageMetadata, shareImage, TargetCards, Tensions, traceTable } from "@/components/case-study";
 import { PrevNext, Section } from "@/components/shell";
 import { DataTable, Lead, SourceTag, TagKey } from "@/components/ui";
 import { companies, companyPath, findCompany, findStudy, studyPath } from "@/content/companies";
@@ -34,22 +34,25 @@ export default async function StudyPage(props: Props) {
         </div>
       </section>
 
-      <Section id="baseline" title="The starting point" tone="lime" source={study.baseline[0].source}>
-        {study.baselineNote && <Lead>{study.baselineNote}</Lead>}
-        <DataTable table={baselineTable(study)} label="The starting point" />
-      </Section>
-
-      <Section id="fix" title="What I would change" tone="mist">
+      <Section id="fix" title="The decision" tone="lime">
+        <DecisionCards decision={study.decision} />
+        {study.screens && <MockScreens screens={study.screens} company={company} />}
+        <h3 className="text-title">What I would change</h3>
         <ol className="grid gap-5 min-[700px]:grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
-          {study.fixes.map(f => <li key={f.title} className="rise lift rounded-[14px] bg-inner p-5"><h3 className="mb-2 text-title">{f.title}</h3><p>{f.text}</p></li>)}
+          {study.fixes.map(f => <li key={f.title} className="rise lift rounded-[14px] bg-inner p-5"><h4 className="mb-2 text-title">{f.title}</h4><p>{f.text}</p></li>)}
         </ol>
         {study.steps && (
-          <div>
-            <h3 className="text-title">In one order <SourceTag source="model-estimate" /></h3>
-            <p className="mt-2 text-label">{company.operation?.traceNote} Times are minutes and seconds after checkout.</p>
+          <details>
+            <summary>The same order, step by step</summary>
+            <p className="text-label">{company.operation?.traceNote} Times are minutes and seconds after checkout. <SourceTag source="model-estimate" /></p>
             <DataTable table={traceTable(study.steps)} label="The change at work in one order" />
-          </div>
+          </details>
         )}
+      </Section>
+
+      <Section id="baseline" title="The starting point" tone="mist" source={study.baseline[0].source}>
+        {study.baselineNote && <Lead>{study.baselineNote}</Lead>}
+        <DataTable table={baselineTable(study)} label="The starting point" />
       </Section>
 
       {study.plan && (

@@ -9,11 +9,13 @@ export function SiteHeader() {
         <div className="glass dark">
           {/* Plain links: the home page is a separate HTML file, not a Next.js route. */}
           <a href="/"><b className="font-display text-title">Swati Sahoo</b></a>
-          <nav aria-label="Main" className="flex gap-2 min-[481px]:gap-4">
+          <nav aria-label="Main" className="flex items-center gap-2 min-[481px]:gap-4">
             <a href="/work/">Work</a>
-            <a href="/#services">Services</a>
-            <a className="max-[560px]:hidden" href="/#career">Career</a>
-            <a href="/#contact">Contact</a>
+            <a className="max-[899px]:hidden" href="/#career">Career</a>
+            <a className="max-[899px]:hidden" href="/#services">Services</a>
+            <a className="max-[899px]:hidden" href="/insights/">Insights</a>
+            <a className="max-[560px]:hidden" href="/#contact">Contact</a>
+            <a className="book" href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener" aria-label="Book a meeting">Book<span className="max-[359px]:hidden">&nbsp;a meeting</span></a>
           </nav>
         </div>
       </div>

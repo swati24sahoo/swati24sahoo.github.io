@@ -62,6 +62,12 @@ export interface PageLink { name: string; href: string }
 
 export interface Seo { title: string; description: string }
 
+/** A mock screen, drawn in text. Never copy the company's own app. */
+export interface Screen { title: string; side: string; rows: readonly (readonly [label: string, value: string])[]; note: string; buttons: readonly string[]; caption: string }
+
+/** What I chose, what I turned down, and what the choice costs. */
+export interface Decision { chosen: string; rejected: string; cost: string }
+
 /** One case study, at /work/<company>/<slug>/. Leave out an optional part when there is nothing real to say. */
 export interface Study {
   slug: string;
@@ -74,7 +80,10 @@ export interface Study {
   /** All figures here share one source class, which is shown beside the heading. */
   baseline: readonly [DossierFigure | ModelFigure, ...(DossierFigure | ModelFigure)[]];
   baselineNote?: string;
+  decision: Decision;
   fixes: readonly { title: string; text: string }[];
+  /** Mock screens of one invented order, in the order they happen. */
+  screens?: readonly Screen[];
   /** Steps of the company's example order that show the fixes at work. */
   steps?: readonly TraceStep[];
   plan?: { title: string; phases: readonly { title: string; note?: string; table: SourcedTable }[] };
