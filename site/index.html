@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Swati Sahoo, Senior Product Manager in payments</title>
-<meta name="description" content="Swati Sahoo is a senior product manager in Bengaluru working on UPI, QR and transit payments, partner platforms and credit systems, with 14+ years of experience.">
+<meta name="description" content="Swati Sahoo is a Senior Product Manager in Bengaluru working on UPI, QR and transit payments, partner platforms and credit systems, with 14+ years of experience.">
 <meta name="theme-color" content="#00463c">
 <link rel="canonical" href="https://swatisahoo.com/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://swatisahoo.com/">
@@ -47,6 +47,7 @@ a{color:inherit}
 .pay button{min-height:var(--target);padding:8px 16px;border:1px solid var(--glass-edge);border-radius:var(--radius-pill);background:var(--glass-tint);color:var(--white);font:600 var(--size-label) var(--font-body);cursor:pointer;transition:background .2s,color .2s}
 .pay button:hover{background:var(--mid)}
 .pay button[aria-pressed=true]{background:var(--lime);color:var(--deep);border-color:var(--lime)}
+.hero .go{margin-top:20px}.hero .go a{background:var(--coral);border-color:var(--coral);color:var(--deep)}.hero .go a:hover{background:var(--white)}
 .say #note{margin-top:14px;min-height:4.7em;font-size:var(--size-body)}
 .art{margin-top:-28px}
 .art svg{display:block;width:100%;aspect-ratio:720/600}
@@ -92,15 +93,25 @@ dd,.stops div+div{margin-top:8px}
 .stops li:not(:last-child):after{content:"";position:absolute;left:11px;top:56px;bottom:-50px;width:8px;background:var(--green)}
 .stops time{font-weight:600;font-size:var(--size-label)}
 /* contact */
+.touch{display:grid;gap:var(--gap)}
+.book form:not([hidden]){display:grid;gap:26px;margin-top:26px}
+.book fieldset{margin:0;padding:0;border:0}.book legend,.book label.field{font-weight:600}.book legend{padding:0 0 10px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots label{position:relative;cursor:pointer}.slots input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.slots span{display:flex;align-items:center;justify-content:center;min-height:var(--target);padding:8px 18px;border:1px solid var(--deep);border-radius:var(--radius-pill);background:var(--glass-light);font-weight:600;font-size:var(--size-label)}
+.slots input:hover+span{background:var(--white)}.slots input:checked+span{background:var(--deep);color:var(--white)}.slots input:focus-visible+span{outline:3px solid var(--deep);outline-offset:3px}
+.fields{display:grid;gap:var(--gap)}
+.field input{display:block;width:100%;min-height:var(--target);margin-top:8px;padding:8px 16px;border:1px solid var(--deep);border-radius:var(--radius-small);background:var(--white);color:var(--deep);font:400 var(--size-body) var(--font-body)}
+.book .go{margin-top:0}.book #pick{margin:0}
 footer{background:var(--coral)}
 footer p{margin-top:14px;font-size:var(--size-lead)}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.go a{display:inline-flex;align-items:center;min-height:var(--target);padding:10px 22px;border-radius:var(--radius-pill);background:var(--deep);color:var(--white);font-weight:600;font-size:var(--size-label);text-decoration:none;border:1px solid var(--deep);overflow-wrap:anywhere;transition:background .2s,color .2s}
-.go a+a{background:var(--glass-light);color:var(--deep)}.go a:hover{background:var(--white);color:var(--deep)}
+.go a,.go button{display:inline-flex;align-items:center;min-height:var(--target);padding:10px 22px;border-radius:var(--radius-pill);background:var(--deep);color:var(--white);font-weight:600;font-size:var(--size-label);text-decoration:none;border:1px solid var(--deep);overflow-wrap:anywhere;transition:background .2s,color .2s}
+.go button{font-family:inherit;cursor:pointer}.go a+a,.go button+button{background:var(--glass-light);color:var(--deep)}.go a:hover,.go button:hover{background:var(--white);color:var(--deep)}
 footer :focus-visible{outline-color:var(--deep)}
 .t{font:700 21px var(--font-head);fill:var(--deep);text-anchor:middle}.l{text-anchor:end}
 @media(max-width:480px){.menu .glass{padding-inline:14px}nav{gap:8px}.pay button{padding-inline:4px;flex:1 0 auto}}
-@media(min-width:640px){.kit .cards{grid-template-columns:1fr 1fr}}
+@media(min-width:640px){.fields{grid-template-columns:1fr 1fr}.kit .cards{grid-template-columns:1fr 1fr}}
 @media(min-width:760px){.feature{grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}.blocks{grid-template-columns:1fr 1fr;--g:calc(max(0px,(100vw - var(--width))/2) + var(--gutter))}.blocks article{padding-inline:clamp(16px,2vw,28px)}.blocks article:nth-child(odd){padding-left:var(--g)}.blocks article:nth-child(even){padding-right:var(--g)}
 .stops .glass{display:grid;grid-template-columns:140px 1fr 1.3fr;gap:24px}.stops div+div{margin:0}}
 @media(min-width:1100px){.top{display:flex;align-items:center;min-height:max(620px,40vw);padding-block:24px 48px}
@@ -118,6 +129,7 @@ footer :focus-visible{outline-color:var(--deep)}
 <div class="say glass dark">
 <h1>Senior product manager for everyday payments</h1>
 <p>I’m Swati, based in Bengaluru. For 14+ years I’ve built products for payments, banking and other regulated industries. Today I work on UPI, QR and transit payments at ISG.</p>
+<div class="go"><a href="#book">Book a call</a></div>
 <fieldset class="pay"><legend>Make a payment</legend><div>
 <button type="button" data-k="tap" aria-pressed="true">Tap a card</button>
 <button type="button" data-k="scan" aria-pressed="false">Scan a QR</button>
@@ -185,12 +197,41 @@ footer :focus-visible{outline-color:var(--deep)}
 <div class="glass"><dt>Education</dt><dd>B.Tech in Information Technology, C.V. Raman College of Engineering, Bhubaneswar, 2007 to 2011</dd></div></dl></div></section>
 
 </main>
-<footer id="contact" class="band"><span class="orb" style="--d:440px;--o:var(--lime);right:-40px;top:-30%"></span><span class="orb" style="--d:300px;--o:var(--green);left:34%;bottom:-46%"></span><div class="in"><div class="glass"><h2>Let’s talk payments</h2><p>Email is the best way to reach me.</p><div class="go"><a href="mailto:swati24sahoo@gmail.com">swati24sahoo@gmail.com</a><a href="https://www.linkedin.com/in/swati-sahoo-27738215">LinkedIn</a><a href="https://github.com/swati24sahoo">GitHub</a></div></div></div></footer>
+<footer id="contact" class="band"><span class="orb" style="--d:440px;--o:var(--lime);right:-40px;top:-30%"></span><span class="orb" style="--d:300px;--o:var(--green);left:34%;bottom:-46%"></span><div class="in touch"><div class="glass"><h2>Let’s talk payments</h2><p>Email is the best way to reach me.</p><div class="go"><a href="mailto:swati24sahoo@gmail.com">swati24sahoo@gmail.com</a><a href="https://www.linkedin.com/in/swati-sahoo-27738215">LinkedIn</a><a href="https://github.com/swati24sahoo">GitHub</a></div></div>
+<section class="glass book" id="book" aria-labelledby="bk"><h2 id="bk">Book a call</h2><p>Pick a 30-minute slot and send me the request. It’s booked once I reply to confirm.</p>
+<form hidden><fieldset><legend>Day</legend><div class="slots" id="days"></div></fieldset>
+<fieldset><legend>Time, India (IST)</legend><div class="slots" id="times"></div></fieldset>
+<div class="fields"><label class="field">Your name<input name="who" autocomplete="name" maxlength="80" required></label><label class="field">What is it about? (optional)<input name="about" maxlength="200"></label></div>
+<p id="pick" role="status">Choose a day and a time.</p>
+<div class="go"><button value="mail">Send request by email</button><button value="gmail">Send with Gmail</button></div></form>
+<noscript><p>Email <a href="mailto:swatisahoo4803@gmail.com">swatisahoo4803@gmail.com</a> with a day and time that suits you.</p></noscript></section></div></footer>
 <script>{
 const N={tap:"I defined tap-and-go journeys for NCMC, India’s common card for public transport.",scan:"QR payments are one of the everyday uses I defined for ISG’s consumer platform.",upi:"UPI, QR and transit payments all sit within the consumer platform I lead at ISG."};
 const B=[...document.querySelectorAll(".pay button")],S=document.querySelector(".scene");
 B.forEach(b=>b.onclick=()=>{B.forEach(x=>x.setAttribute("aria-pressed",x===b));S.dataset.m="";S.getBoundingClientRect();S.dataset.m=b.dataset.k;document.getElementById("note").textContent=N[b.dataset.k]});
 document.getElementById("x").innerHTML=[["Gift","#ff6f59","#f0543d","#00281f"],["Expense","#00463c","#0d6354","#fff"],["Meals","#e6f5c8","#cfe6a4","#00281f"]].map(([n,a,c,t],i)=>`<g transform="translate(${70+i*18} ${20+i*92})"><rect x="8" y="10" width="380" height="236" rx="22" fill="#00281f" opacity=".22"/><rect width="380" height="236" rx="22" fill="${a}" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><path d="M0 150c110-90 230 40 380-60v124a22 22 0 0 1-22 22H22a22 22 0 0 1-22-22z" fill="${c}"/><text x="26" y="50" style="font:700 30px var(--font-head);fill:${t}">${n}</text><rect x="26" y="112" width="54" height="40" rx="8" fill="#fff"/><path d="M26 132h54M53 112v40" stroke="#00463c" stroke-width="2"/></g>`).join("");
+}{
+// Call times. Days: 0 is Sunday, 6 is Saturday. Times are India time, 24-hour.
+const BOOK={email:"swatisahoo4803@gmail.com",days:[1,2,3,4,5],times:["19:00","19:30","20:00","20:30"],show:8};
+const IST=330*6e4,D=864e5,F=document.querySelector(".book form"),P=document.getElementById("pick");
+const say=(ms,o,z="Asia/Kolkata")=>new Date(ms).toLocaleString("en-IN",{timeZone:z,...o});
+const day={weekday:"short",day:"numeric",month:"short"},time={hour:"numeric",minute:"2-digit",hour12:true};
+const pills=(id,name,list)=>document.getElementById(id).innerHTML=list.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}" required><span>${t}</span></label>`).join("");
+const today=Math.floor((Date.now()+IST)/D)*D,dates=[];
+for(let d=today+D;dates.length<BOOK.show;d+=D)if(BOOK.days.includes(new Date(d).getUTCDay()))dates.push(d-IST);
+pills("days","day",dates.map(d=>[d,say(d,day)]));
+const mins=BOOK.times.map(t=>{const[h,m]=t.split(":");return(h*60+ +m)*6e4});
+pills("times","time",mins.map(m=>[m,say(dates[0]+m,time)]));
+const chosen=()=>F.day.value&&F.time.value?+F.day.value+ +F.time.value:0;
+const here=Intl.DateTimeFormat().resolvedOptions().timeZone;
+const words=()=>{const t=chosen(),o={...day,...time},ist=say(t,o),mine=say(t,o,here);return ist+" IST"+(mine===ist?"":` (${mine} ${here.replaceAll("_"," ")} time)`)};
+F.onchange=e=>{if(e.target.type==="radio"&&chosen())P.textContent=`You picked ${words()}.`};
+F.onsubmit=e=>{e.preventDefault();
+const s=encodeURIComponent(`Call request: ${words()}`),b=encodeURIComponent([`Hi Swati,`,``,`I'd like to book a 30-minute call on ${words()}.`,...(F.about.value.trim()?[`Topic: ${F.about.value.trim()}`]:[]),``,F.who.value.trim()].join("\r\n"));
+if(e.submitter?.value==="gmail")window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${BOOK.email}&su=${s}&body=${b}`,"_blank","noopener");
+else location.href=`mailto:${BOOK.email}?subject=${s}&body=${b}`;
+P.textContent=`Your request for ${words()} is ready in your email. Press send there, and I’ll reply to confirm.`};
+F.hidden=false;
 }</script>
 </body>
 </html>
