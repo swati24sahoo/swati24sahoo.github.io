@@ -24,7 +24,7 @@ export function SiteFooter() {
   return (
     <footer className="bg-coral py-6">
       <div className="in flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
-        <p>Swati Sahoo, Senior Product Manager in Bengaluru</p>
+        <p>Swati Sahoo, building products end to end from Bengaluru</p>
         <p className="flex gap-5">
           <a className="inline-flex min-h-11 items-center underline" href="https://www.linkedin.com/in/swati-sahoo-27738215">LinkedIn</a>
           <a className="inline-flex min-h-11 items-center underline" href="https://github.com/swati24sahoo">GitHub</a>
