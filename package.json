@@ -8,7 +8,8 @@
     "dev": "next dev",
     "check": "node scripts/check-design.mjs",
     "typecheck": "tsc --noEmit",
-    "build": "npm run check && next build && node scripts/add-home.mjs",
+    "build": "npm run check && next build && node scripts/add-home.mjs && node scripts/check-share.mjs",
+    "share": "node scripts/make-share-pictures.mjs",
     "preview": "npx --yes serve@14 out"
   },
   "dependencies": {

@@ -276,7 +276,7 @@ const roadmap: Study = {
 };
 
 export const zepto: Company = {
-  slug: "zepto", name: "Zepto", ogImage: "/og-zepto.png",
+  slug: "zepto", name: "Zepto",
   seo: {
     title: "Zepto case studies: margin, trust and dispatch | Swati Sahoo",
     description: "Five independent product case studies on Zepto: refunds, checkout fees, stock and ETA, rider safety, and a growth roadmap with gates.",
