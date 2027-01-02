@@ -21,15 +21,17 @@ Headings use weight 700. Body text uses 400, and labels use 600.
 
 | Name | Value | Used for |
 |---|---|---|
-| `--green` | `#00463c` | Main brand colour |
-| `--mid` | `#0d6354` | Station wall, hover |
-| `--roof` | `#00382f` | Station roof |
-| `--deep` | `#00281f` | Text and dark surfaces |
-| `--lime` | `#e6f5c8` | Light brand colour |
-| `--leaf` | `#c3e08e` | Shapes behind glass |
-| `--coral` | `#ff6f59` | Accent and contact section |
-| `--mist` | `#cfe0da` | Quiet sections |
+| `--green` | `#00503f` | Emerald: main brand colour |
+| `--mid` | `#0f6550` | Station wall, hover |
+| `--roof` | `#003f31` | Station roof |
+| `--deep` | `#00291f` | Text and dark surfaces |
+| `--lime` | `#fbe6e4` | Soft blush: light sections and cards |
+| `--leaf` | `#f5c6c9` | Deeper blush: shapes behind glass |
+| `--coral` | `#e56f85` | Rose: accent and contact section |
+| `--mist` | `#d5dfd0` | Muted sage: quiet sections |
 | `--white` | `#ffffff` | Page and light text |
+
+Swati chose this blush and emerald palette from three on 2 January 2027. The names `--lime`, `--leaf`, `--coral` and `--mist` come from the first palette and now only mark where a colour is used.
 
 The station illustration has its own shades of these colours inside the drawing.
 
@@ -65,13 +67,13 @@ The station illustration has its own shades of these colours inside the drawing.
 | Name | Value | Used for |
 |---|---|---|
 | `--glass-light` | `rgba(255,255,255,.46)` | Glass on light sections |
-| `--glass-dark` | `rgba(0,40,31,.74)` | Glass over the picture |
+| `--glass-dark` | `rgba(0,41,31,.74)` | Glass over the picture |
 | `--glass-tint` | `rgba(255,255,255,.12)` | Glass on dark green |
 | `--glass-edge` | `rgba(255,255,255,.62)` | Light glass border |
 | `--glass-edge-dark` | `rgba(255,255,255,.24)` | Dark glass border |
 | `--glass-blur` | `blur(20px) saturate(1.5)` | Frosting |
-| `--glass-shadow` | `0 18px 44px rgba(0,40,31,.16)` | Glass shadow |
-| `--card-shadow` | `0 30px 60px rgba(0,40,31,.26)` | Shadow of a lifted card |
+| `--glass-shadow` | `0 18px 44px rgba(0,41,31,.16)` | Glass shadow |
+| `--card-shadow` | `0 30px 60px rgba(0,41,31,.26)` | Shadow of a lifted card |
 
 - Every card uses the same `.glass` class, corners, padding and shadow. Add `.dark` over pictures and `.tint` on dark green.
 - Glass needs colour behind it. Use an `.orb` shape or the illustration, never a plain white background.
@@ -101,7 +103,7 @@ The pages under `/work` use the same colours, fonts and glass cards as the home 
 | Name | Value | Used for |
 |---|---|---|
 | `--size-tag` | `14px` | Source tags and chart labels |
-| `--hairline` | `rgba(0,40,31,.18)` | Table and section lines |
+| `--hairline` | `rgba(0,41,31,.18)` | Table and section lines |
 | `--glass-inner` | `rgba(255,255,255,.5)` | Small cards inside a glass card |
 | `--glass-figure` | `rgba(255,255,255,.82)` | Key-figure cards on dark green |
 
