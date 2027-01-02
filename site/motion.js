@@ -42,6 +42,63 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     el.addEventListener("pointerleave", () => { el.style.removeProperty("--rx"); el.style.removeProperty("--ry"); });
   });
 
+  // How I work: the cards start as a loose pile and join into a chain as the section scrolls up
+  const chain = document.querySelector(".chain");
+  if (chain) {
+    const cards = [...chain.children], pile = [[-40, 70, -16], [60, -50, 11], [-70, -20, -8], [50, 60, 19]];
+    let home = [], now = -1, width = 0, running = false;
+    const frame = () => {
+      const top = chain.getBoundingClientRect().top / innerHeight, wide = width >= 1000;
+      const goal = Math.min(1, Math.max(0, wide ? (.95 - top) / .5 : (.92 - top) / .62));
+      now = now < 0 || Math.abs(goal - now) < .002 ? goal : now + (goal - now) * .2;
+      const away = 1 - (now < .5 ? 2 * now * now : 1 - 2 * (1 - now) ** 2);
+      const cx = (home[0].x + home[3].x) / 2, cy = home[0].y + (wide ? 0 : 40);
+      cards.forEach((card, i) => {
+        const [x, y, turn] = pile[i];
+        card.style.transition = now < 1 ? "none" : "";
+        card.style.transform = now < 1 ? `translate(${(cx - home[i].x + x) * away}px,${(cy - home[i].y + y) * away}px) rotate(${turn * away}deg)` : "";
+      });
+      chain.style.setProperty("--on", now > .97 ? 1 : 0);
+      running = now !== goal;
+      if (running) requestAnimationFrame(frame);
+    };
+    const go = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+    const measure = () => {
+      width = innerWidth;
+      home = cards.map(card => ({ x: card.offsetLeft + card.offsetWidth / 2, y: card.offsetTop + card.offsetHeight / 2 }));
+      go();
+    };
+    addEventListener("scroll", go, { passive: true });
+    addEventListener("resize", measure);
+    document.fonts.ready.then(measure);
+    measure();
+  }
+
+  // Result numbers count up once, when they come into view. The page itself holds the real number.
+  const numbers = new Map();
+  const counted = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    counted.unobserve(target);
+    const value = numbers.get(target), places = (value.split(".")[1] || "").length, start = performance.now();
+    // Hold the final width, so the words beside the number do not move
+    target.style.cssText = `display:inline-block;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;width:${target.offsetWidth}px`;
+    const step = time => {
+      const done = Math.min(1, Math.max(0, (time - start) / 1100));
+      target.textContent = done < 1 ? (value * (1 - (1 - done) ** 3)).toFixed(places) : value;
+      if (done < 1) requestAnimationFrame(step); else target.removeAttribute("style");
+    };
+    requestAnimationFrame(step);
+  }), { threshold: 1, rootMargin: "-90px 0px -12% 0px" });
+  document.querySelectorAll(".blocks h3,.stat b,.feature .bars b").forEach(el => {
+    const text = el.textContent, match = text.match(/\d+(?:\.\d+)?(?=%| minutes)/);
+    if (!match || el.children.length) return;
+    const number = document.createElement("x-n");
+    number.textContent = match[0];
+    el.replaceChildren(text.slice(0, match.index), number, text.slice(match.index + match[0].length));
+    numbers.set(number, match[0]);
+    counted.observe(number);
+  });
+
   // Mark the pressed case-study card, so it can open into the page
   document.addEventListener("click", e => {
     const card = e.target.closest?.('a[href*="/work/zepto"]')?.closest("article");
@@ -49,4 +106,13 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObse
     document.querySelectorAll(".opened").forEach(el => el.classList.remove("opened"));
     card.classList.add("opened");
   });
+}
+
+// Reading bar: shows how far down the case study you are. It follows the scroll directly, so it also runs with reduced motion.
+const bar = document.querySelector(".readbar");
+if (bar) {
+  const fill = () => { bar.style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`; };
+  addEventListener("scroll", fill, { passive: true });
+  addEventListener("resize", fill);
+  fill();
 }

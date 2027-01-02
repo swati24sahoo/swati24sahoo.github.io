@@ -14,6 +14,15 @@ main.grid>.band{margin-block:0}main.grid>.hero{margin-top:12px}
 .tilt:hover{transform:perspective(1000px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:var(--card-shadow)}
 }
 
+/* How I work: four cards slide together and join. motion.js moves them and sets --on. */
+.chain>li{position:relative}
+.chain>:nth-child(1){z-index:4}.chain>:nth-child(2){z-index:3}.chain>:nth-child(3){z-index:2}.chain>:nth-child(4){z-index:1}
+.chain>li:not(:last-child):after{content:"";position:absolute;left:calc(50% - 7px);bottom:-29px;width:14px;height:38px;border-radius:var(--radius-pill);background:var(--coral);border:3px solid var(--green);transform:scale(var(--on,1));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+@media(min-width:1000px){.chain>li:not(:last-child):after{left:auto;right:-30px;bottom:auto;top:calc(50% - 7px);width:38px;height:14px}}
+
+/* Reading bar on the case study. It only repeats the scroll position, so it stays hidden without motion.js. */
+.readbar{position:fixed;z-index:60;inset:0 0 auto;height:5px;background:var(--coral);transform:scaleX(0);transform-origin:0 0}
+
 /* Career deck: each job slides over the one before, leaving its first line in view */
 @media(min-height:640px) and (prefers-reduced-motion:no-preference){
 .stops li{position:sticky;top:calc(100px + var(--i)*44px)}
