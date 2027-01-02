@@ -56,7 +56,7 @@ a{color:inherit}
 .line li:after{content:"";position:absolute;left:0;right:0;top:8px;height:4px;background:var(--green)}.line li:last-child:after{display:none}
 .more{display:inline-flex;align-items:center;gap:10px;min-height:var(--target);margin-top:16px;font-weight:600;text-decoration:none}
 .more:after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
-.more .ico,.door .ico:last-child{transition:transform .2s}.pick:hover .more .ico,.door:hover .ico:last-child{transform:translateX(5px)}
+.more .ico,.all .ico{transition:transform .2s}.pick:hover .more .ico,.all:hover .ico{transform:translateX(5px)}
 .pick:hover .more{text-decoration:underline;text-underline-offset:5px}
 .stat{display:block;padding:22px;text-decoration:none;transition:background .2s}.stat:hover{background:var(--mid)}
 .stat b{display:block;font:700 var(--size-h3)/1.1 var(--font-head);letter-spacing:-.025em}.stat span{display:block;margin-top:10px;font-size:var(--size-label)}
@@ -114,10 +114,22 @@ dd,.stops div+div{margin-top:8px}
 .stops li:nth-child(even) .glass{background:var(--mist)}
 .stops time{font-weight:600;font-size:var(--size-label)}
 /* contact */
-.touch{display:grid;gap:var(--gap)}
-.door{display:flex;align-items:center;gap:18px;text-decoration:none;transition:background .2s,color .2s}
-.door>span{flex:1}.door b{display:block;font:700 var(--size-h3)/1.15 var(--font-head);letter-spacing:-.025em}.door span span{display:block;margin-top:6px}
-.door.full{background:var(--deep);color:var(--white)}.door:hover{background:var(--white);color:var(--deep)}
+.talk h2{font-size:var(--size-h1)}.talk p{font-size:var(--size-lead)}
+.talk .soc{display:flex;flex-wrap:wrap;gap:10px}
+.talk .soc a{display:inline-flex;align-items:center;min-height:var(--target);padding:8px 20px;border:1.5px solid;border-radius:var(--radius-pill);font-weight:600;font-size:var(--size-label);text-decoration:none;transition:background .2s,color .2s}
+.talk .soc a:hover{background:var(--deep);border-color:var(--deep);color:var(--white)}
+.cal .in{display:grid;gap:36px}
+.cal .mail{display:inline-flex;align-items:center;gap:12px;min-height:var(--target);margin-block:28px 18px;font:700 var(--size-h3)/1.2 var(--font-head);letter-spacing:-.02em;text-underline-offset:6px;text-decoration-thickness:2px;overflow-wrap:anywhere}
+.cal p{margin-top:18px;max-width:34ch}
+.sheet{border-radius:var(--radius);background:var(--white);overflow:clip;box-shadow:var(--card-shadow)}
+.sheet header{position:relative;padding:30px 28px 18px;background:var(--deep);color:var(--white)}
+.sheet header:before,.sheet header:after{content:"";position:absolute;top:-10px;width:12px;height:30px;border-radius:var(--radius-pill);background:var(--lime)}.sheet header:before{left:22%}.sheet header:after{right:22%}
+.sheet h3{font-size:var(--size-h3)}.sheet header p{margin-top:6px;max-width:none;font-size:var(--size-label)}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:20px}
+.days a{display:grid;justify-items:center;gap:2px;padding:12px 2px;border-radius:var(--radius-small);background:var(--lime);text-decoration:none;font-size:var(--size-tag);font-weight:600;transition:background .2s,transform .25s}
+.days b{font:700 var(--size-h3)/1.1 var(--font-head)}.days a:hover{background:var(--coral);transform:translateY(-4px)}
+.days:empty{display:none}
+.sheet .all{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:8px 28px;background:var(--mist);font-weight:600;text-decoration:none;transition:background .2s}.sheet .all:hover{background:var(--leaf)}
 footer{background:var(--coral)}
 footer p{margin-top:14px;font-size:var(--size-lead)}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
@@ -127,12 +139,12 @@ footer :focus-visible{outline-color:var(--deep)}
 .t{font:700 21px var(--font-head);fill:var(--deep);text-anchor:middle}.l{text-anchor:end}
 @media(max-width:899px){.stage .glass{border-radius:0 0 var(--radius) var(--radius);border-width:1px 0 0}}
 @media(max-width:999px){.hero .orb{--d:340px!important}.hero .orb+.orb{display:none}}
-@media(max-width:480px){.line{font-size:var(--size-tag)}.blocks .orb{--d:190px!important}.cta{width:100%}.stat{padding:18px}.menu .glass{padding-inline:14px}nav{gap:8px}.pay button{padding-inline:4px;flex:1 0 auto}}
+@media(max-width:480px){.days{gap:6px;padding:14px}.cal .mail{font-size:var(--size-title)}.line{font-size:var(--size-tag)}.blocks .orb{--d:190px!important}.cta{width:100%}.stat{padding:18px}.menu .glass{padding-inline:14px}nav{gap:8px}.pay button{padding-inline:4px;flex:1 0 auto}}
 @media(min-width:640px){.kit .cards,.how .cards{grid-template-columns:1fr 1fr}.kit .cards>:last-child{grid-column:span 2}}
 @media(min-width:760px){.feature{grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}.blocks{grid-template-columns:1fr 1fr}
 .stops .glass{display:grid;grid-template-columns:120px 1.25fr 1.2fr;gap:24px}.stops div+div{margin:0}}
 @media(min-width:900px){.stage .art svg{height:460px;aspect-ratio:auto}.stage .glass{position:absolute;left:28px;bottom:28px;width:448px}}
-@media(min-width:1000px){.touch{grid-template-columns:1.2fr 1fr}.top{grid-template-columns:1.08fr 1fr;gap:64px;min-height:min(100svh - 84px,760px);padding-block:32px 64px}.how .cards{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1000px){.cal .in{grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}.top{grid-template-columns:1.08fr 1fr;gap:64px;min-height:min(100svh - 84px,760px);padding-block:32px 64px}.how .cards{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:1100px){.cols{grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}.kit .cards{grid-template-columns:repeat(3,1fr)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--white)}.glass.dark,.glass.tint{background:var(--deep)}}
 @media(prefers-reduced-transparency:reduce){.glass{background:var(--white);backdrop-filter:none}.glass.dark,.glass.tint{background:var(--deep)}}
@@ -225,13 +237,18 @@ footer :focus-visible{outline-color:var(--deep)}
 <div class="glass rise lift"><dt>Certifications</dt><dd>Certified Scrum Product Owner, AWS Certified Cloud Practitioner, ITIL v3, Product Analytics, Program Management for IT Professionals</dd></div></dl></div></section>
 
 </main>
-<footer id="contact" class="band"><span class="orb" style="--d:440px;--o:var(--lime);right:-40px;top:-30%"></span><span class="orb" style="--d:300px;--o:var(--green);left:34%;bottom:-46%"></span><div class="in touch"><div class="glass rise"><h2>Let’s talk</h2><p>Bring a product problem, a role or a question about the work.</p><div class="go"><a href="mailto:swatisahoo4803@gmail.com">swatisahoo4803@gmail.com</a><a href="https://www.linkedin.com/in/swati-sahoo-27738215">LinkedIn</a><a href="https://github.com/swati24sahoo">GitHub</a></div></div>
-<a id="book" class="glass door full rise lift" href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M8.6 15.2l2.3 2.2 4.4-4.4"/></svg><span><b>Book a meeting</b><span>Choose a 30-minute time in my calendar. Opens in a new tab.</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></footer>
+<footer id="contact" class="talk cal band"><span class="orb" style="--d:420px;--o:var(--lime);left:-180px;bottom:-240px"></span><div class="in"><div><h2>Let’s talk</h2><p>Bring a product problem, a role or a question about the work.</p><a class="mail" href="mailto:swatisahoo4803@gmail.com">swatisahoo4803@gmail.com</a><div class="soc"><a href="https://www.linkedin.com/in/swati-sahoo-27738215">LinkedIn</a><a href="https://github.com/swati24sahoo">GitHub</a></div></div>
+<div class="sheet rise" id="book"><header><h3>Book a meeting</h3><p>Pick a day, then a 30-minute time in my calendar.</p></header><div class="days"></div><a class="all" href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener">See every open time <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></footer>
 <script>{
 const N={tap:"I defined tap-and-go journeys for NCMC, India’s common card for public transport.",scan:"QR payments are one of the everyday uses I defined for ISG’s consumer platform.",upi:"UPI, QR and transit payments all sit within the consumer platform I lead at ISG."};
 const B=[...document.querySelectorAll(".pay button")],S=document.querySelector(".scene");
 B.forEach(b=>b.onclick=()=>{B.forEach(x=>x.setAttribute("aria-pressed",x===b));S.dataset.m="";S.getBoundingClientRect();S.dataset.m=b.dataset.k;document.getElementById("note").textContent=N[b.dataset.k]});
 document.getElementById("x").innerHTML=[["Gift","#ff6f59","#f0543d","#00281f"],["Expense","#00463c","#0d6354","#fff"],["Meals","#e6f5c8","#cfe6a4","#00281f"]].map(([n,a,c,t],i)=>`<g class="wallet"><g transform="translate(${70+i*18} ${20+i*92})"><rect x="8" y="10" width="380" height="236" rx="22" fill="#00281f" opacity=".22"/><rect width="380" height="236" rx="22" fill="${a}" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><path d="M0 150c110-90 230 40 380-60v124a22 22 0 0 1-22 22H22a22 22 0 0 1-22-22z" fill="${c}"/><text x="26" y="50" style="font:700 30px var(--font-head);fill:${t}">${n}</text><rect x="26" y="112" width="54" height="40" rx="8" fill="#fff"/><path d="M26 132h54M53 112v40" stroke="#00463c" stroke-width="2"/></g></g>`).join("");
+}{
+// The next ten weekdays. Each opens the booking page on that day.
+const box=document.querySelector(".days");if(box){const d=new Date(),f=o=>d.toLocaleDateString("en-IN",o);let h="";for(let n=0;n<10;){d.setDate(d.getDate()+1);if(d.getDay()%6===0)continue;n++;
+const iso=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")];
+h+=`<a href="https://calendly.com/swatisahoo/meetup?month=${iso[0]}-${iso[1]}&date=${iso.join("-")}" target="_blank" rel="noopener" aria-label="Book on ${f({weekday:"long",day:"numeric",month:"long"})}"><span>${f({weekday:"short"})}</span><b>${d.getDate()}</b><span>${f({month:"short"})}</span></a>`}box.innerHTML=h}
 }</script>
 </body>
 </html>
