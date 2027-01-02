@@ -94,7 +94,7 @@ The pages under `/work` use the same colours, fonts and glass cards as the home 
 
 ## Rules
 
-- Keep the order: opening, results, case studies, current work, career, skills, contact.
+- Keep the order: opening, results, case studies, current work, career, skills, contact. Booking a call sits inside contact.
 - One idea per card. No second accent colour, no extra fonts.
 - Motion only plays on arrival or when someone picks a payment, and it stops for people who prefer reduced motion.
 - Every figure on the home page must come from Swati's resume. Case-study figures are the exception and must carry a source tag.
