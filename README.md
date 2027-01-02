@@ -2,7 +2,7 @@
 
 Swati Sahoo's portfolio website.
 
-- `site/` is the home page, in plain HTML.
+- `site/` is the home page, in plain HTML. `site/motion.css` and `site/motion.js` hold the card layout and animation for every page.
 - `src/` is the case-study pages, built with Next.js. Page text and figures live in `src/content/`.
 - `DESIGN.md` is the locked design: colours, fonts, sizes and glass effect.
 - `node scripts/check-design.mjs` checks the site against it. This also runs before every publish.

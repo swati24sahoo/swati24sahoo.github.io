@@ -23,7 +23,7 @@ export default function ZeptoPage() {
     <>
       <section className="band hero">
         <div className="in">
-          <div className="glass dark grid gap-5">
+          <div className="glass dark opened grid gap-5">
             <nav aria-label="Breadcrumb" className="text-label"><a className="inline-flex min-h-11 items-center underline" href="/work/">Work</a> / Zepto</nav>
             <ul className="flex flex-wrap gap-2">{page.badges.map(b => <li key={b} className="rounded-full bg-lime px-3.5 py-0.5 text-label font-semibold text-deep">{b}</li>)}</ul>
             <h1 className="max-w-[20ch] text-h1">{page.title}</h1>
@@ -38,7 +38,7 @@ export default function ZeptoPage() {
 
       <Section id="decisions" title="My three decisions" tone="lime">
         <ol className="grid gap-5 min-[700px]:grid-cols-3">
-          {page.decisions.map(d => <li key={d.title} className="rounded-[14px] bg-inner p-5"><h3 className="mb-2 text-title">{d.title}</h3><p>{d.text}</p></li>)}
+          {page.decisions.map(d => <li key={d.title} className="rise lift rounded-[14px] bg-inner p-5"><h3 className="mb-2 text-title">{d.title}</h3><p>{d.text}</p></li>)}
         </ol>
       </Section>
 

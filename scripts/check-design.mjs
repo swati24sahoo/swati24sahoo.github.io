@@ -7,6 +7,7 @@ const errors = [];
 if (!css.size) errors.push("No design values found in site/tokens.css");
 for (const k of new Set([...doc.keys(), ...css.keys()]))
   if (doc.get(k) !== css.get(k)) errors.push(`${k}: DESIGN.md has ${doc.get(k) ?? "nothing"}, tokens.css has ${css.get(k) ?? "nothing"}`);
+for (const m of read("site/motion.css").matchAll(/#[0-9a-f]{3,8}\b(?=[\s;,)])|\brgba?\(|font-size:(?!var\()[^;}]+/gi)) errors.push(`Colour or size written directly in site/motion.css: ${m[0]}`);
 const html = read("site/index.html");
 const style = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join("\n");
 for (const m of style.matchAll(/#[0-9a-f]{3,8}\b(?=[^{}]*[;}])/gi)) errors.push(`Colour written directly in index.html styles: ${m[0]}`);

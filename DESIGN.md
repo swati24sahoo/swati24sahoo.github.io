@@ -55,6 +55,7 @@ The station illustration has its own shades of these colours inside the drawing.
 | `--card-pad` | `clamp(22px,2.6vw,36px)` | Padding in every card |
 | `--gap` | `20px` | Space between cards |
 | `--radius` | `24px` | Corners of every card |
+| `--radius-large` | `32px` | Corners of section cards |
 | `--radius-small` | `14px` | Corners inside cards |
 | `--radius-pill` | `999px` | Buttons, menu, bars |
 | `--target` | `48px` | Minimum button height |
@@ -70,11 +71,24 @@ The station illustration has its own shades of these colours inside the drawing.
 | `--glass-edge-dark` | `rgba(255,255,255,.24)` | Dark glass border |
 | `--glass-blur` | `blur(20px) saturate(1.5)` | Frosting |
 | `--glass-shadow` | `0 18px 44px rgba(0,40,31,.16)` | Glass shadow |
+| `--card-shadow` | `0 30px 60px rgba(0,40,31,.26)` | Shadow of a lifted card |
 
 - Every card uses the same `.glass` class, corners, padding and shadow. Add `.dark` over pictures and `.tint` on dark green.
 - Glass needs colour behind it. Use an `.orb` shape or the illustration, never a plain white background.
 - Text on glass must keep a contrast of at least 4.5:1.
 - People who turn off transparency get solid cards.
+
+## Cards and motion
+
+Swati asked for a card-based site with animation. `site/motion.css` and `site/motion.js` hold all of it, for every page.
+
+- Every section is one large card on white. Smaller cards sit inside it.
+- Cards rise into place once, as they come into view. Bars, steps and drawings inside them play at the same time.
+- Cards that lead somewhere, and result cards, lift or lean towards the pointer.
+- Career jobs stack into a deck as the page scrolls, and each job's first line stays in view.
+- Pressing a case-study card opens it into its page, in browsers that support it.
+- Nothing loops. Content is never hidden while it waits for an animation.
+- People who prefer reduced motion get the same cards, still.
 
 ## Case studies
 
@@ -99,5 +113,5 @@ The pages under `/work` use the same colours, fonts and glass cards as the home 
 - Book a meeting (calendar icon, filled) opens Calendly in a new tab and is the only way to book.
 - Lead with the work, then the job title. The site has no education section.
 - One idea per card. No second accent colour, no extra fonts.
-- Motion only plays on arrival or when someone picks a payment, and it stops for people who prefer reduced motion.
+- Motion follows the rules in Cards and motion.
 - Every figure on the home page must come from Swati's resume. Case-study figures are the exception and must carry a source tag.

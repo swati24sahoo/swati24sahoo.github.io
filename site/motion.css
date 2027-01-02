@@ -1,0 +1,39 @@
+/* Card layout and movement, shared by the home page and the case-study pages.
+   Nothing here hides content: without this file or motion.js, every card is simply still. */
+
+/* Large cards: each section is one */
+.band{width:min(100% - 24px,1400px);margin:var(--gap) auto;border-radius:var(--radius-large)}
+.hero{margin-top:12px}
+main.grid>.band{margin-block:0}main.grid>.hero{margin-top:12px}
+.menu.menu{top:24px}
+
+/* Lift and lean. motion.js sets --rx and --ry from the pointer. */
+.lift,.tilt{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-color .2s,color .2s}
+@media(hover:hover){
+.lift:hover{transform:translateY(-6px);box-shadow:var(--card-shadow)}
+.tilt:hover{transform:perspective(1000px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:var(--card-shadow)}
+}
+
+/* Career deck: each job slides over the one before, leaving its first line in view */
+@media(min-height:640px) and (prefers-reduced-motion:no-preference){
+.stops li{position:sticky;top:calc(100px + var(--i)*44px)}
+}
+
+@media(prefers-reduced-motion:no-preference){
+/* Opening: cards are dealt from one pile */
+@keyframes deal{from{opacity:0;transform:translate(var(--from,0,60px)) rotate(var(--turn,0deg)) scale(.92)}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.say>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+.say>:nth-child(2){animation-delay:.1s}.say>:nth-child(3){animation-delay:.2s}
+.picks>*{animation:deal .9s cubic-bezier(.2,.9,.25,1.04) backwards}
+.picks>:nth-child(1){--turn:-5deg;animation-delay:.15s}
+.picks>:nth-child(2){--turn:9deg;--from:60%,-90%;animation-delay:.3s}
+.picks>:nth-child(3){--turn:-8deg;--from:-60%,-90%;animation-delay:.42s}
+.figures>*{animation:deal .7s cubic-bezier(.2,.9,.25,1.04) backwards;--turn:4deg;animation-delay:calc(.2s + var(--i)*.09s)}
+/* Moving between pages: the card that was pressed opens into its page */
+@view-transition{navigation:auto}
+.menu{view-transition-name:menu}
+.opened{view-transition-name:opened}
+::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+}
+@media(prefers-reduced-motion:reduce){.lift:hover,.tilt:hover{transform:none}}
