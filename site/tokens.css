@@ -34,4 +34,8 @@
 --glass-edge-dark:rgba(255,255,255,.24);
 --glass-blur:blur(20px) saturate(1.5);
 --glass-shadow:0 18px 44px rgba(0,40,31,.16);
+--size-tag:14px;
+--hairline:rgba(0,40,31,.18);
+--glass-inner:rgba(255,255,255,.5);
+--glass-figure:rgba(255,255,255,.82);
 }
