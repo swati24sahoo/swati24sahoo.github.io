@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import { companyPath, findStudy, studyPath } from "@/content/companies";
-import type { Company, DispatchOption, Hypothesis, Kpi, Seo, SourcedTable, Study, Tension, Tldr, TraceStep, Unit, Value } from "@/content/schema";
+import type { Company, Decision, DispatchOption, Hypothesis, Kpi, Screen, Seo, SourcedTable, Study, Tension, Tldr, TraceStep, Unit, Value } from "@/content/schema";
 import { SourceTag } from "./ui";
 
 const number = (n: number) => n.toLocaleString("en-IN");
@@ -186,4 +186,38 @@ export function neighbours(company: Company, study: Study) {
   const overview = { name: `${company.name} overview`, href: companyPath(company) };
   const link = (s?: Study) => (s ? { name: s.name, href: studyPath(company, s) } : overview);
   return { previous: link(company.studies[i - 1]), next: link(company.studies[i + 1]) };
+}
+
+export function DecisionCards({ decision }: { decision: Decision }) {
+  const cards = [["I chose", decision.chosen, "bg-green text-white"], ["I turned down", decision.rejected, "bg-inner"], ["What it costs", decision.cost, "bg-inner"]];
+  return (
+    <dl className="grid gap-5 min-[800px]:grid-cols-3">
+      {cards.map(([term, text, look]) => <div key={term} className={`rise lift rounded-[14px] p-5 ${look}`}><dt className="text-label font-semibold">{term}</dt><dd className="mt-1 font-display text-title font-bold leading-snug">{text}</dd></div>)}
+    </dl>
+  );
+}
+
+/** Mock screens in real text. The same markup is written by hand on the home page. */
+export function MockScreens({ screens, company }: { screens: readonly Screen[]; company: Company }) {
+  return (
+    <div>
+      <h3 className="text-title">On the screen <SourceTag source="model-estimate" /></h3>
+      <p className="mt-2 text-label">My own mock-ups of one invented order, not {company.name}’s app.</p>
+      <ol className="mt-5 grid gap-6 min-[800px]:grid-cols-3">
+        {screens.map((s, i) => (
+          <li key={s.title} className="rise flex">
+            <figure className="flex w-full flex-col items-center gap-3">
+              <div className="mock flex-1">
+                <p className="top-line"><b>{s.title}</b><span>{s.side}</span></p>
+                <ul>{s.rows.map(([label, value]) => <li key={label}><span>{label}</span><b>{value}</b></li>)}</ul>
+                <p className="note">{s.note}</p>
+                {s.buttons.map(b => <p key={b} className="press">{b}</p>)}
+              </div>
+              <figcaption className="max-w-[300px] text-label min-[800px]:min-h-[4.7em]"><b>{i + 1}.</b> {s.caption}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
 }
