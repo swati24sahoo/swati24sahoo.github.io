@@ -30,20 +30,8 @@ export interface Guardrail {
   metric: string; limit: string; onBreach: string;
 }
 
-export type CaseId = "refunds" | "fees" | "inventory-eta" | "rider-safety" | "roadmap-5y" | "vision-10y";
-
-export interface CaseStudy {
-  id: CaseId;
-  order: 1 | 2 | 3 | 4 | 5 | 6;
-  title: string;
-  problem: string;
-  baseline: readonly (DossierFigure | ModelFigure)[];
-  fix: readonly string[];
-  targets: readonly Hypothesis[];
-  guardrails: readonly [Guardrail, ...Guardrail[]];
-  tensions: readonly { with: CaseId; issue: string; resolution: string }[];
-  openQuestions: readonly string[];
-}
+/** A clash with another case study of the same company. Leave `with` out when the clash is inside this one. */
+export interface Tension { with?: string; issue: string; resolution: string }
 
 export interface TraceStep {
   at: string; // "mm:ss" after checkout
@@ -51,9 +39,6 @@ export interface TraceStep {
   event: string; decision: string;
   guardrail?: string;
 }
-
-/** Links to other projects carry no metrics, so projects cannot be blended. Add one only when its page exists. */
-export interface SiblingLink { slug: string; name: string; domain: string }
 
 export type Source = "reported" | "model-estimate" | "hypothesis";
 
@@ -75,24 +60,51 @@ export interface Kpi { label: string; display: string; unit?: string; note: stri
 export interface Tldr { term: string; text: string; source?: Source }
 export interface PageLink { name: string; href: string }
 
-export interface ZeptoPage {
-  slug: "zepto";
-  seo: { title: string; description: string; canonical: string };
+export interface Seo { title: string; description: string }
+
+/** One case study, at /work/<company>/<slug>/. Leave out an optional part when there is nothing real to say. */
+export interface Study {
+  slug: string;
+  /** Short name for cards, the breadcrumb and Previous / Next. */
+  name: string;
+  seo: Seo;
+  badges: readonly string[];
+  title: string; tldr: readonly Tldr[];
+  card: { text: string; figure: string; label: string; source: Source };
+  /** All figures here share one source class, which is shown beside the heading. */
+  baseline: readonly [DossierFigure | ModelFigure, ...(DossierFigure | ModelFigure)[]];
+  baselineNote?: string;
+  fixes: readonly { title: string; text: string }[];
+  /** Steps of the company's example order that show the fixes at work. */
+  steps?: readonly TraceStep[];
+  plan?: { title: string; phases: readonly { title: string; note?: string; table: SourcedTable }[] };
+  targets: readonly Hypothesis[];
+  guardrails: readonly [Guardrail, ...Guardrail[]];
+  tensions: readonly Tension[];
+  failures?: SourcedTable;
+  unknowns: readonly string[];
+}
+
+/** One company, at /work/<slug>/, holding any number of case studies in reading order. */
+export interface Company {
+  slug: string; name: string;
+  seo: Seo; ogImage: string;
+  /** Shown on /work. */
+  card: string;
   badges: readonly string[];
   title: string; tldr: readonly Tldr[];
   tagKey: readonly { source: Source; meaning: string }[];
   disclaimer: string;
-  kpis: readonly Kpi[];
+  kpiTitle: string; kpis: readonly Kpi[];
+  studiesNote: string;
+  studies: readonly [Study, ...Study[]];
+  operation?: {
+    title: string; note: string; options: readonly DispatchOption[];
+    scoring: readonly { term: string; text: string }[];
+    traceNote: string; trace: readonly TraceStep[];
+  };
   decisions: readonly { title: string; text: string }[];
-  dispatch: readonly DispatchOption[];
-  scoring: readonly { term: string; text: string }[];
-  leaks: SourcedTable; leakWorkings: SourcedTable; policies: SourcedTable; morePolicies: SourcedTable;
-  roadmap: SourcedTable; tenYear: SourcedTable; failures: SourcedTable; moreFailures: SourcedTable;
   unknowns: string;
-  cases: readonly CaseStudy[];
-  trace: readonly TraceStep[];
-  /** Only link to pages that exist. */
-  previous: PageLink; next: PageLink;
   /** Slots for [REPO_URL] and [NOTES_URL]. null hides the link until an address is supplied. */
   links: { repoUrl: string | null; notesUrl: string | null };
 }

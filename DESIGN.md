@@ -90,7 +90,7 @@ Swati asked for a card-based site with animation. `site/motion.css` and `site/mo
 - The four "How I work" cards slide out of a loose pile and join into a chain as the section scrolls up. Below 1000px the chain runs downwards.
 - Percentages and minutes in the results count up once, when they come into view.
 - Services are cards that open one at a time, and their details settle in. The first is open on arrival.
-- The Zepto page has a thin reading bar at the top.
+- Company and case-study pages have a thin reading bar at the top.
 - Nothing loops. Content is never hidden while it waits for an animation.
 - People who prefer reduced motion get the same cards, still.
 
@@ -109,6 +109,8 @@ The pages under `/work` use the same colours, fonts and glass cards as the home 
 - Never put two kinds of figure in the same table row.
 - Tables become label-and-value rows on phones. Nothing scrolls sideways.
 - Only finished case studies appear on the site.
+- `/work` lists companies. Each company has an overview page, and each of its case studies has its own page below it. Previous and Next stay within one company.
+- A topic gets its own page only when it has its own problem, figures, changes and limits. Otherwise it joins a related case study.
 
 ## Rules
 
