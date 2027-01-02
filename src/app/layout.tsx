@@ -14,11 +14,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" />
+        <script src="/motion.js" defer />
       </head>
       <body className="flex min-h-screen flex-col">
         <a href="#main" className="fixed -top-24 left-5 z-30 bg-white px-4 py-3 focus:top-3">Skip to content</a>
         <SiteHeader />
-        <main id="main" tabIndex={-1} className="grid flex-1 grid-cols-[minmax(0,1fr)]">{children}</main>
+        <main id="main" tabIndex={-1} className="grid flex-1 content-start gap-5 grid-cols-[minmax(0,1fr)]">{children}</main>
         <SiteFooter />
       </body>
     </html>

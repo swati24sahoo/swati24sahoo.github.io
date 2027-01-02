@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { CaseStudy, Tldr, DispatchOption, Hypothesis, Kpi, Unit, Value } from "@/content/schema";
 import { SourceTag } from "./ui";
 
@@ -22,9 +23,9 @@ export function KpiStrip({ items }: { items: readonly Kpi[] }) {
   return (
     <div className="mt-5">
       <p className="mb-3 text-white">FY26 at a glance <SourceTag source="reported" /></p>
-      <dl className="grid grid-cols-2 gap-2.5 min-[700px]:gap-4 min-[900px]:grid-cols-4">
-        {items.map(k => (
-          <div key={k.label} className="rounded-3xl border border-white/60 bg-figure p-3.5 text-label min-[700px]:p-5">
+      <dl className="figures grid grid-cols-2 gap-2.5 min-[700px]:gap-4 min-[900px]:grid-cols-4">
+        {items.map((k, i) => (
+          <div key={k.label} style={{ "--i": i } as CSSProperties} className="lift rounded-3xl border border-white/60 bg-figure p-3.5 text-label min-[700px]:p-5">
             <dt>{k.label}</dt>
             <dd className="my-1 font-display text-h3 font-bold leading-tight tracking-tight">{k.display}{k.unit && <small className="ml-1 text-label tracking-normal">{k.unit}</small>}</dd>
             <dd>{k.note}</dd>
@@ -60,7 +61,7 @@ export function DispatchLanes({ options }: { options: readonly DispatchOption[] 
       {options.map(o => {
         const leaves = Math.max(o.packed, o.riderArrives);
         return (
-          <div key={o.name} className="grid gap-2 rounded-[14px] bg-inner p-5">
+          <div key={o.name} className="rise lift grid gap-2 rounded-[14px] bg-inner p-5">
             <h3 className="text-title">{o.name}</h3>
             <div className="grid grid-cols-[44px_1fr] items-center gap-x-1.5 gap-y-2 text-label" aria-hidden="true">
               <span>Store</span>
