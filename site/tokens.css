@@ -2,14 +2,14 @@
 :root{
 --font-head:"Inter Tight",Inter,system-ui,sans-serif;
 --font-body:Inter,system-ui,sans-serif;
---green:#00463c;
---mid:#0d6354;
---roof:#00382f;
---deep:#00281f;
---lime:#e6f5c8;
---leaf:#c3e08e;
---coral:#ff6f59;
---mist:#cfe0da;
+--green:#00503f;
+--mid:#0f6550;
+--roof:#003f31;
+--deep:#00291f;
+--lime:#fbe6e4;
+--leaf:#f5c6c9;
+--coral:#e56f85;
+--mist:#d5dfd0;
 --white:#ffffff;
 --size-h1:clamp(36px,4.4vw,60px);
 --size-h2:clamp(32px,4vw,48px);
@@ -29,15 +29,15 @@
 --radius-pill:999px;
 --target:48px;
 --glass-light:rgba(255,255,255,.46);
---glass-dark:rgba(0,40,31,.74);
+--glass-dark:rgba(0,41,31,.74);
 --glass-tint:rgba(255,255,255,.12);
 --glass-edge:rgba(255,255,255,.62);
 --glass-edge-dark:rgba(255,255,255,.24);
 --glass-blur:blur(20px) saturate(1.5);
---glass-shadow:0 18px 44px rgba(0,40,31,.16);
---card-shadow:0 30px 60px rgba(0,40,31,.26);
+--glass-shadow:0 18px 44px rgba(0,41,31,.16);
+--card-shadow:0 30px 60px rgba(0,41,31,.26);
 --size-tag:14px;
---hairline:rgba(0,40,31,.18);
+--hairline:rgba(0,41,31,.18);
 --glass-inner:rgba(255,255,255,.5);
 --glass-figure:rgba(255,255,255,.82);
 }
