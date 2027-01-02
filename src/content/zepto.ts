@@ -122,8 +122,8 @@ const cases: readonly CaseStudy[] = [
     problem: "Early automation can strand capital.",
     baseline: [
       fy("Operating cash used", 3462.44, "INR crore"),
-      fy("Cash, bank balances and current investments, 31 March 2026", 4770.36, "INR crore"),
-      fy("Cash ÷ operating cash used", 1.4, "x", "FY26", "4,770.36 ÷ 3,462.44"),
+      fy("Closing cash balance including investments, 31 March 2026", 5680.53, "INR crore"),
+      fy("Cash balance ÷ operating cash used", 1.6, "x", "FY26", "5,680.53 ÷ 3,462.44"),
     ],
     fix: ["Years 1–3: discipline and hub ergonomics", "Years 4–7: merchant fulfilment and business APIs", "Years 8–10: resilient local utility"],
     targets: [target("New-store return above cost of capital", "up", 0, "pp", null)],
