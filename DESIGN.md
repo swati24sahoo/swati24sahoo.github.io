@@ -96,7 +96,7 @@ The pages under `/work` use the same colours, fonts and glass cards as the home 
 
 - Keep the order: opening, how I work, results, case studies, current work, career, skills, contact.
 - The opening has one headline, one short summary, two buttons and three pieces of key work. Nothing else goes there.
-- Book a meeting (calendar icon, filled) and the call button (phone icon, outlined) open pop-ups. Set a booking link or phone number in the `LINKS` lines of `site/index.html`.
+- Book a meeting (calendar icon, filled) opens Calendly in a new tab and is the only way to book. The call button (phone icon, outlined) opens a pop-up, or dials once `PHONE` is set in `site/index.html`.
 - Lead with the work, then the job title. The site has no education section.
 - One idea per card. No second accent colour, no extra fonts.
 - Motion only plays on arrival or when someone picks a payment, and it stops for people who prefer reduced motion.

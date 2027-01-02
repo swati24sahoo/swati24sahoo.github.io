@@ -128,11 +128,7 @@ dialog[open]{animation:rise .25s ease-out}@keyframes rise{from{opacity:0;transfo
 html:has(dialog[open]){overflow:hidden}
 .shut{position:absolute;right:16px;top:16px;display:grid;place-items:center;width:var(--target);height:var(--target);padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}.shut:hover{background:var(--white)}
 dialog form{display:grid;gap:22px;margin-top:22px}
-dialog fieldset{margin:0;padding:0;border:0}dialog legend,label.field{font-weight:600}dialog legend{padding:0 0 10px}
-.slots{display:flex;flex-wrap:wrap;gap:8px}
-.slots label{position:relative;cursor:pointer}.slots input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.slots span{display:flex;align-items:center;justify-content:center;min-height:var(--target);padding:8px 18px;border:1px solid var(--deep);border-radius:var(--radius-pill);background:var(--glass-light);font-weight:600;font-size:var(--size-label)}
-.slots input:hover+span{background:var(--white)}.slots input:checked+span{background:var(--deep);color:var(--white)}.slots input:focus-visible+span{outline:3px solid var(--deep);outline-offset:3px}
+label.field{font-weight:600}
 .fields{display:grid;gap:var(--gap)}
 .field input{display:block;width:100%;min-height:var(--target);margin-top:8px;padding:8px 16px;border:1px solid var(--deep);border-radius:var(--radius-small);background:var(--white);color:var(--deep);font:400 var(--size-body) var(--font-body)}
 dialog .go{margin-top:0}.msg:empty{display:none}
@@ -164,7 +160,7 @@ footer :focus-visible,dialog :focus-visible{outline-color:var(--deep)}
 <div class="say">
 <h1>I turn complex systems into products people can rely on</h1>
 <p>I’m Swati Sahoo. For 14+ years I’ve worked across payments, banking, telecom, health insurance and retail, from finding the problem to designing the system, shipping it and measuring what changed.</p>
-<div class="act"><a class="cta" data-open="book" href="mailto:swatisahoo4803@gmail.com?subject=Meeting%20request"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M8.6 15.2l2.3 2.2 4.4-4.4"/></svg><span>Book a meeting</span></a><a class="cta ring" data-open="call" href="mailto:swatisahoo4803@gmail.com?subject=Call%20back%20request"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.5H5.4A1.9 1.9 0 0 0 3.5 5.6C4.2 13.700 10.300 19.800 18.400 20.500a1.900 1.900 0 0 0 2.100-1.900v-2.800l-4.300-1.800-1.900 2.200a13 13 0 0 1-6.500-6.500l2.200-1.900z"/></svg><span>Request a call back</span></a></div>
+<div class="act"><a class="cta" href="https://calendly.com/swatis4803/30min" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M8.6 15.2l2.3 2.2 4.4-4.4"/></svg><span>Book a meeting</span></a><a class="cta ring" data-open="call" href="mailto:swatisahoo4803@gmail.com?subject=Call%20back%20request"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.5H5.4A1.9 1.9 0 0 0 3.5 5.6C4.2 13.700 10.300 19.800 18.400 20.500a1.900 1.900 0 0 0 2.100-1.900v-2.800l-4.300-1.800-1.900 2.200a13 13 0 0 1-6.500-6.500l2.200-1.900z"/></svg><span>Request a call back</span></a></div>
 </div>
 <div class="picks">
 <article class="glass pick"><h2>Zepto: where an order loses margin and trust</h2><p>My independent case study follows one grocery order through four weak points.</p>
@@ -244,14 +240,8 @@ footer :focus-visible,dialog :focus-visible{outline-color:var(--deep)}
 
 </main>
 <footer id="contact" class="band"><span class="orb" style="--d:440px;--o:var(--lime);right:-40px;top:-30%"></span><span class="orb" style="--d:300px;--o:var(--green);left:34%;bottom:-46%"></span><div class="in touch"><div class="glass"><h2>Let’s talk</h2><p>Bring a product problem, a role or a question about the work.</p><div class="go"><a href="mailto:swati24sahoo@gmail.com">swati24sahoo@gmail.com</a><a href="https://www.linkedin.com/in/swati-sahoo-27738215">LinkedIn</a><a href="https://github.com/swati24sahoo">GitHub</a></div></div>
-<a class="glass door full" data-open="book" href="mailto:swatisahoo4803@gmail.com?subject=Meeting%20request"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M8.6 15.2l2.3 2.2 4.4-4.4"/></svg><span><b>Book a meeting</b><span>Pick a 30-minute slot, weekdays 7 to 9 pm IST.</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a id="book" class="glass door full" href="https://calendly.com/swatis4803/30min" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M8.6 15.2l2.3 2.2 4.4-4.4"/></svg><span><b>Book a meeting</b><span>Choose a 30-minute time in my calendar. Opens in a new tab.</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 <a class="glass door" data-open="call" href="mailto:swatisahoo4803@gmail.com?subject=Call%20back%20request"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.5H5.4A1.9 1.9 0 0 0 3.5 5.6C4.2 13.700 10.300 19.800 18.400 20.500a1.900 1.900 0 0 0 2.100-1.900v-2.800l-4.300-1.800-1.900 2.200a13 13 0 0 1-6.500-6.500l2.200-1.900z"/></svg><span><b>Request a call back</b><span>Leave your number and I’ll ring you.</span></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></footer>
-<dialog id="book" aria-labelledby="bk"><button type="button" class="shut" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="bk">Book a meeting</h2><p>Pick a 30-minute slot and send me the request. It’s booked once I reply to confirm.</p>
-<form><fieldset><legend>Day</legend><div class="slots" id="days"></div></fieldset>
-<fieldset><legend>Time, India (IST)</legend><div class="slots" id="times"></div></fieldset>
-<div class="fields"><label class="field">Your name<input name="who" autocomplete="name" maxlength="80" required></label><label class="field">What is it about? (optional)<input name="about" maxlength="200"></label></div>
-<p class="msg" role="status">Choose a day and a time.</p>
-<div class="go"><button value="mail">Send request by email</button><button value="gmail">Send with Gmail</button></div></form></dialog>
 <dialog id="call" aria-labelledby="cl"><button type="button" class="shut" aria-label="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 id="cl">Request a call back</h2><p>Leave your number and I’ll ring you. Your details go only into the email you send me.</p>
 <form><div class="fields"><label class="field">Your name<input name="who" autocomplete="name" maxlength="80" required></label><label class="field">Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="24" pattern="[+0-9 \(\)\-]{7,24}" title="Use digits, with your country code if you are outside India" required></label></div>
 <label class="field">Best time to ring, and what it’s about (optional)<input name="about" maxlength="200"></label>
@@ -263,46 +253,23 @@ const B=[...document.querySelectorAll(".pay button")],S=document.querySelector("
 B.forEach(b=>b.onclick=()=>{B.forEach(x=>x.setAttribute("aria-pressed",x===b));S.dataset.m="";S.getBoundingClientRect();S.dataset.m=b.dataset.k;document.getElementById("note").textContent=N[b.dataset.k]});
 document.getElementById("x").innerHTML=[["Gift","#ff6f59","#f0543d","#00281f"],["Expense","#00463c","#0d6354","#fff"],["Meals","#e6f5c8","#cfe6a4","#00281f"]].map(([n,a,c,t],i)=>`<g transform="translate(${70+i*18} ${20+i*92})"><rect x="8" y="10" width="380" height="236" rx="22" fill="#00281f" opacity=".22"/><rect width="380" height="236" rx="22" fill="${a}" stroke="#fff" stroke-opacity=".6" stroke-width="2"/><path d="M0 150c110-90 230 40 380-60v124a22 22 0 0 1-22 22H22a22 22 0 0 1-22-22z" fill="${c}"/><text x="26" y="50" style="font:700 30px var(--font-head);fill:${t}">${n}</text><rect x="26" y="112" width="54" height="40" rx="8" fill="#fff"/><path d="M26 132h54M53 112v40" stroke="#00463c" stroke-width="2"/></g>`).join("");
 }{
-// To change the buttons, fill in either line. Leave it empty to keep the pop-up.
-const LINKS={
-calendar:"", // a booking page, such as a Calendly link. Opens in a new tab.
-phone:""     // a number with country code, such as "+91...". Starts a phone call.
-};
-// Meeting times. Days: 0 is Sunday, 6 is Saturday. Times are India time, 24-hour.
-const BOOK={email:"swatisahoo4803@gmail.com",days:[1,2,3,4,5],times:["19:00","19:30","20:00","20:30"],show:8};
-const IST=330*6e4,D=864e5,F=document.querySelector("#book form"),P=F.querySelector(".msg"),C=document.querySelector("#call form"),Q=C.querySelector(".msg");
-const say=(ms,o,z="Asia/Kolkata")=>new Date(ms).toLocaleString("en-IN",{timeZone:z,...o});
-const day={weekday:"short",day:"numeric",month:"short"},time={hour:"numeric",minute:"2-digit",hour12:true};
-const pills=(id,name,list)=>document.getElementById(id).innerHTML=list.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}" required><span>${t}</span></label>`).join("");
-const today=Math.floor((Date.now()+IST)/D)*D,dates=[];
-for(let d=today+D;dates.length<BOOK.show;d+=D)if(BOOK.days.includes(new Date(d).getUTCDay()))dates.push(d-IST);
-pills("days","day",dates.map(d=>[d,say(d,day)]));
-const mins=BOOK.times.map(t=>{const[h,m]=t.split(":");return(h*60+ +m)*6e4});
-pills("times","time",mins.map(m=>[m,say(dates[0]+m,time)]));
-const chosen=()=>F.day.value&&F.time.value?+F.day.value+ +F.time.value:0;
-const here=Intl.DateTimeFormat().resolvedOptions().timeZone;
-const words=()=>{const t=chosen(),o={...day,...time},ist=say(t,o),mine=say(t,o,here);return ist+" IST"+(mine===ist?"":` (${mine} ${here.replaceAll("_"," ")} time)`)};
-F.onchange=e=>{if(e.target.type==="radio"&&chosen())P.textContent=`You picked ${words()}.`};
+// Add a number with country code, such as "+91...", to turn the call back button into "Call me".
+const PHONE="",EMAIL="swatisahoo4803@gmail.com";
+const C=document.querySelector("#call form"),Q=C.querySelector(".msg");
 const send=(via,subject,lines)=>{const s=encodeURIComponent(subject),b=encodeURIComponent(lines.join("\r\n"));
-if(via==="gmail")window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${BOOK.email}&su=${s}&body=${b}`,"_blank","noopener");
-else location.href=`mailto:${BOOK.email}?subject=${s}&body=${b}`};
-F.onsubmit=e=>{e.preventDefault();const about=F.about.value.trim();
-send(e.submitter?.value,`Meeting request: ${words()}`,["Hi Swati,","",`I'd like to book a 30-minute meeting on ${words()}.`,...(about?[`Topic: ${about}`]:[]),"",F.who.value.trim()]);
-P.textContent=`Your request for ${words()} is ready in your email. Press send there, and I’ll reply to confirm.`};
+if(via==="gmail")window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${s}&body=${b}`,"_blank","noopener");
+else location.href=`mailto:${EMAIL}?subject=${s}&body=${b}`};
 C.onsubmit=e=>{e.preventDefault();const about=C.about.value.trim();
 send(e.submitter?.value,"Call back request",["Hi Swati,","",`Please call me on ${C.phone.value.trim()}.`,...(about?[`Details: ${about}`]:[]),"",C.who.value.trim()]);
 Q.textContent="Your request is ready in your email. Press send there, and I’ll ring you."};
-const open=id=>{const d=document.getElementById(id);if(!d.open)d.showModal()};
-document.querySelectorAll("[data-open]").forEach(a=>{const id=a.dataset.open,label=a.querySelector("b")||a.querySelector("span");
-if(id==="book"&&LINKS.calendar){a.href=LINKS.calendar;a.target="_blank";a.rel="noopener";const t=a.querySelector("b+span");if(t)t.textContent="Choose a time in my calendar. Opens in a new tab.";return}
-if(id==="call"&&LINKS.phone){a.href="tel:"+LINKS.phone.replace(/[^+\d]/g,"");label.textContent="Call me";const t=a.querySelector("b+span");if(t)t.textContent=LINKS.phone;return}
+const D=document.getElementById("call"),open=()=>{if(!D.open)D.showModal()};
+document.querySelectorAll("[data-open]").forEach(a=>{
+if(PHONE){a.href="tel:"+PHONE.replace(/[^+\d]/g,"");(a.querySelector("b")||a.querySelector("span")).textContent="Call me";const t=a.querySelector("b+span");if(t)t.textContent=PHONE;return}
 a.setAttribute("role","button");a.setAttribute("aria-haspopup","dialog");
-a.onclick=e=>{e.preventDefault();open(id)};a.onkeydown=e=>{if(e.key===" "){e.preventDefault();open(id)}}});
-document.querySelectorAll("dialog").forEach(d=>{d.querySelector(".shut").onclick=()=>d.close();
+a.onclick=e=>{e.preventDefault();open()};a.onkeydown=e=>{if(e.key===" "){e.preventDefault();open()}}});
+D.querySelector(".shut").onclick=()=>D.close();
 // A press that starts and ends on the backdrop closes the pop-up.
-let out=0;d.onpointerdown=e=>out=e.target===d;d.onclick=e=>{if(out&&e.target===d)d.close()}});
-const fromHash=()=>{const id=location.hash.slice(1);if(id==="book"&&!LINKS.calendar||id==="call"&&!LINKS.phone)open(id)};
-addEventListener("hashchange",fromHash);fromHash();
+let out=0;D.onpointerdown=e=>out=e.target===D;D.onclick=e=>{if(out&&e.target===D)D.close()};
 }</script>
 </body>
 </html>
