@@ -21,6 +21,7 @@ const fullTrace = {
 export default function ZeptoPage() {
   return (
     <>
+      <div className="readbar" aria-hidden="true" />
       <section className="band hero">
         <div className="in">
           <div className="glass dark opened grid gap-5">

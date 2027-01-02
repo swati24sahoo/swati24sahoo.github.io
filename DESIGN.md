@@ -87,6 +87,9 @@ Swati asked for a card-based site with animation. `site/motion.css` and `site/mo
 - Cards that lead somewhere, and result cards, lift or lean towards the pointer.
 - Career jobs stack into a deck as the page scrolls, and each job's first line stays in view.
 - Pressing a case-study card opens it into its page, in browsers that support it.
+- The four "How I work" cards slide out of a loose pile and join into a chain as the section scrolls up. Below 1000px the chain runs downwards.
+- Percentages and minutes in the results count up once, when they come into view.
+- The Zepto page has a thin reading bar at the top.
 - Nothing loops. Content is never hidden while it waits for an animation.
 - People who prefer reduced motion get the same cards, still.
 
