@@ -49,6 +49,8 @@ a{color:inherit}
 .cta:hover{background:var(--white);border-color:var(--white);color:var(--deep);transform:translateY(-2px)}
 .cta:active{transform:none}
 .picks{display:grid;gap:var(--gap);grid-template-columns:1fr 1fr;align-content:center}
+.me{margin:0;grid-row:span 2;position:relative;overflow:hidden;border-radius:var(--radius);background:radial-gradient(circle at 35% 30%,var(--lime),var(--leaf))}
+.me img{display:block;width:100%;height:100%;object-fit:cover;object-position:85% 12%}
 .pick{position:relative;grid-column:1/-1;background:var(--glass-figure)}
 .pick h2{font-size:var(--size-h3)}.pick p{margin-top:12px}
 .line{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;font-weight:600;font-size:var(--size-label)}
@@ -159,6 +161,9 @@ footer :focus-visible{outline-color:var(--deep)}
 .t{font:700 21px var(--font-head);fill:var(--deep);text-anchor:middle}.l{text-anchor:end}
 @media(max-width:899px){.stage .glass{border-radius:0 0 var(--radius) var(--radius);border-width:1px 0 0}}
 @media(max-width:999px){.help .orb+.orb{display:none}.hero .orb{--d:340px!important}.hero .orb+.orb{display:none}}
+@media(max-width:639px){.me{grid-column:1/-1;grid-row:auto;aspect-ratio:1}.me img{object-position:50% 20%}}
+@media(min-width:640px) and (max-width:999px){.me{aspect-ratio:4/5}}
+@media(min-width:1000px){.me img{position:absolute;inset:0}}
 @media(max-width:560px){.menu .wide{display:none}}
 @media(max-width:480px){.days{gap:6px;padding:14px}.line{font-size:var(--size-tag)}.blocks .orb{--d:190px!important}.cta{width:100%}.stat{padding:18px}.menu .glass{padding-inline:14px}nav{gap:8px}.pay button{padding-inline:4px;flex:1 0 auto}}
 @media(max-width:359px){.menu .glass *{font-size:var(--size-tag);white-space:nowrap}}
@@ -190,11 +195,12 @@ footer :focus-visible{outline-color:var(--deep)}
 <div class="act"><a class="cta" href="https://calendly.com/swatisahoo/meetup" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4M8.6 15.2l2.3 2.2 4.4-4.4"/></svg><span>Book a meeting</span></a></div>
 </div>
 <div class="picks">
+<figure class="me"><img src="/swati-sahoo.webp" width="790" height="985" alt="Swati Sahoo, smiling, with long dark hair and a colourful scarf"></figure>
+<a class="glass tint stat lift" href="#onboarding"><b>12 weeks to under 2</b><span>for new partners to go live at ISG</span></a>
+<a class="glass tint stat lift" href="#credit"><b>65.4% less</b><span>manual work in credit operations at Silicon Valley Bank</span></a>
 <article class="glass pick tilt"><h2>Zepto: where an order loses margin and trust</h2><p>Five independent case studies: refunds, checkout fees, stock, rider safety and growth.</p>
 <ol class="line"><li>Fees</li><li>Stock</li><li>Dispatch</li><li>Refunds</li></ol>
 <a class="more" href="/work/zepto/">See the case studies <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
-<a class="glass tint stat lift" href="#onboarding"><b>12 weeks to under 2</b><span>for new partners to go live at ISG</span></a>
-<a class="glass tint stat lift" href="#credit"><b>65.4% less</b><span>manual work in credit operations at Silicon Valley Bank</span></a>
 </div></div></div>
 
 <section class="how band" aria-labelledby="h"><span class="orb" style="--d:380px;--o:var(--leaf);right:-120px;bottom:-150px"></span><div class="in"><h2 id="h">How I work, end to end</h2><p class="intro">My job titles have changed. The work has stayed the same: understand the whole system, then improve the part that matters most.</p><ol class="cards chain">
