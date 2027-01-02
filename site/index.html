@@ -79,6 +79,11 @@ a{color:inherit}
 dt,.stops h3{font:700 var(--size-title)/1.25 var(--font-head);letter-spacing:-.015em}
 dd,.stops div+div{margin-top:8px}
 .wallets svg{display:block;width:100%;height:auto}
+/* case studies */
+.cases{background:var(--lime)}
+.feature{position:relative;display:grid;gap:28px;margin-top:36px}.feature p{margin-top:14px;max-width:54ch}
+.feature .go a:after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.feature .tag{display:inline-block;margin-top:18px;padding:0 9px;border:1.5px dashed;border-radius:4px;font-weight:600;font-size:var(--size-tag)}
 /* career */
 .stops{display:grid;gap:var(--gap);margin-top:36px}
 .stops li{position:relative;padding-left:48px}
@@ -96,7 +101,7 @@ footer :focus-visible{outline-color:var(--deep)}
 .t{font:700 21px var(--font-head);fill:var(--deep);text-anchor:middle}.l{text-anchor:end}
 @media(max-width:480px){.menu .glass{padding-inline:14px}nav{gap:8px}.pay button{padding-inline:4px;flex:1 0 auto}}
 @media(min-width:640px){.kit .cards{grid-template-columns:1fr 1fr}}
-@media(min-width:760px){.blocks{grid-template-columns:1fr 1fr;--g:calc(max(0px,(100vw - var(--width))/2) + var(--gutter))}.blocks article{padding-inline:clamp(16px,2vw,28px)}.blocks article:nth-child(odd){padding-left:var(--g)}.blocks article:nth-child(even){padding-right:var(--g)}
+@media(min-width:760px){.feature{grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}.blocks{grid-template-columns:1fr 1fr;--g:calc(max(0px,(100vw - var(--width))/2) + var(--gutter))}.blocks article{padding-inline:clamp(16px,2vw,28px)}.blocks article:nth-child(odd){padding-left:var(--g)}.blocks article:nth-child(even){padding-right:var(--g)}
 .stops .glass{display:grid;grid-template-columns:140px 1fr 1.3fr;gap:24px}.stops div+div{margin:0}}
 @media(min-width:1100px){.top{display:flex;align-items:center;min-height:max(620px,40vw);padding-block:24px 48px}
 .say{width:440px}.front{transform:translateX(92px)}.art{position:absolute;inset:0;margin:0}.art svg{height:100%;aspect-ratio:auto}
@@ -152,6 +157,10 @@ footer :focus-visible{outline-color:var(--deep)}
 <article class="d"><span class="orb" style="--d:320px;--o:var(--coral);left:-14%;top:48%"></span><div class="glass"><div><h3>Products reached the market 45% faster</h3><p>Also at Silicon Valley Bank, I led the breakup of one large backend into services that teams could release separately. Deployment latency fell 30%.</p></div>
 <svg class="split" viewBox="0 0 440 170" role="img" aria-label="One large backend split into nine smaller services"><rect x="0" y="5" width="160" height="160" fill="#00281f"/><path d="M186 85h52m-16-16 16 16-16 16" fill="none" stroke="#00281f" stroke-width="6"/><g fill="#00463c"><path d="M270 5h48v48h-48zM326 5h48v48h-48zM270 61h48v48h-48zM382 61h48v48h-48zM326 117h48v48h-48zM382 117h48v48h-48zM270 117h48v48h-48zM382 5h48v48h-48z"/><path d="M326 61h48v48h-48z" fill="#ff6f59"/></g></svg></div></article>
 </div></section>
+
+<section class="cases band" id="case-studies" aria-labelledby="cs"><span class="orb" style="--d:420px;--o:var(--leaf);right:-90px;top:-40px"></span><span class="orb" style="--d:300px;--o:var(--coral);left:-60px;bottom:-60px"></span><div class="in"><h2 id="cs">Case study</h2>
+<article class="glass feature"><div><h3>Zepto: growth is there, margin and trust are not yet</h3><p>My independent case study on refunds, fees, stock accuracy and rider dispatch, with the limits that would make me stop.</p><div class="go"><a href="/work/zepto/">Read the Zepto case study</a></div></div>
+<div><div class="bars"><div><span>Nearest store <b>14 minutes</b></span><i class="lo"></i></div><div><span>Rider close by <b>12 minutes</b></span><i style="width:85.7%"></i></div></div><p class="tag">Illustrative Model, not company data</p></div></article></div></section>
 
 <section class="isg band" aria-labelledby="i"><span class="orb" style="--d:420px;--o:var(--leaf);left:-140px;top:34%"></span><span class="orb" style="--d:300px;--o:var(--coral);left:34%;top:62%"></span><div class="in cols"><div><h2 id="i">What I’m building at ISG</h2><dl class="cards">
 <div class="glass"><dt>Consumer Choice Payments</dt><dd>A consumer payments platform I’ve led from the first idea. I own the roadmap, API specifications and payment flows, and coordinate a 40-person team that delivered 12 sprints on schedule.</dd></div>

@@ -4,7 +4,7 @@ This file is the agreed design for swatisahoo.com. **The values here are locked.
 
 ## How the lock works
 
-- `site/tokens.css` holds the live values. `site/index.html` uses them by name.
+- `site/tokens.css` holds the live values. `site/index.html` and the pages in `src/` use them by name.
 - Every update runs `scripts/check-design.mjs`. If this file and `tokens.css` differ, or the page's styles use their own colour or text size, the check fails and the website is not updated.
 - To change the design on purpose, change the value in both `DESIGN.md` and `site/tokens.css` in the same commit.
 
@@ -76,9 +76,25 @@ The station illustration has its own shades of these colours inside the drawing.
 - Text on glass must keep a contrast of at least 4.5:1.
 - People who turn off transparency get solid cards.
 
+## Case studies
+
+The pages under `/work` use the same colours, fonts and glass cards as the home page, plus these values.
+
+| Name | Value | Used for |
+|---|---|---|
+| `--size-tag` | `14px` | Source tags and chart labels |
+| `--hairline` | `rgba(0,40,31,.18)` | Table and section lines |
+| `--glass-inner` | `rgba(255,255,255,.5)` | Small cards inside a glass card |
+| `--glass-figure` | `rgba(255,255,255,.82)` | Key-figure cards on dark green |
+
+- Every figure carries a source tag in words: Dossier Summary (solid border), Illustrative Model (dashed) or A/B Hypothesis (dotted).
+- Never put two kinds of figure in the same table row.
+- Tables become label-and-value rows on phones. Nothing scrolls sideways.
+- Only finished case studies appear on the site.
+
 ## Rules
 
-- Keep the order: opening, results, current work, career, skills, contact.
+- Keep the order: opening, results, case studies, current work, career, skills, contact.
 - One idea per card. No second accent colour, no extra fonts.
 - Motion only plays on arrival or when someone picks a payment, and it stops for people who prefer reduced motion.
-- Every figure must come from Swati's resume.
+- Every figure on the home page must come from Swati's resume. Case-study figures are the exception and must carry a source tag.

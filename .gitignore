@@ -4,3 +4,9 @@ PORTFOLIO_CASE_STUDIES_DRAFT.md
 DESIGN_SPEC.md
 github-profile/
 .claude/
+
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
